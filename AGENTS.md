@@ -36,6 +36,10 @@ When the first 6-checker-verified proof matching an enrolled `statement_hash` me
 | `leansphincs-evm-m5-v2-honest-meter-verify` | `leanSphincs_evm_processMessage_honest_meter_iff_verify` | `f0933a7139d7301ee8105349be84948fee8eeee8e6984bf296685e3607a218ab` | **`+3000` pts** | `55% / 45%` (`reserve_bps: 4500`) | `15,313` B |
 | `ethlib-eip8151-ecrecover-optin-isolation` | `processMessage_ecrecover_eip8151_optin_isolation` | `66666ab552a884abeb78a6571c81721db8b0e2d4554120064219f068b73f024c` | **`+2200` pts** | `60% / 40%` (`reserve_bps: 4000`) | `15,536` B |
 | `ethlib-eip8141-contract-proof-frame-isolation` | `executeFrame_contract_proofFrame_isolation` | `6db6245d7e3d92c89f84086ec57004ea86d8f555b51a5405d129b2f811a38ba2` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `17,583` B |
+| `ethlib-eip8141-proof-frame-elision-bridge` | `frameSignatureHash_elision_and_witnessHash_binding` | `0c93f55c4aa2ebb5b3e884c4d444c721a470b85b47a08110482e595abd29e71f` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `21,970` B |
+| `ethlib-eip8151-erc2612-ecrecover-brick` | `processMessage_ecrecover_pqAccount_denies_erc2612_replay` | `3a62fb5f5ae490044ea3886529733835f3780e4c155cada0f6ed0b80d3129901` | **`+1800` pts** | `60% / 40%` (`reserve_bps: 4000`) | `13,092` B |
+| `ethlib-eip8151-multisig-threshold-liveness` | `multisig_ecrecover_liveness_of_pq_migration` | `a0ed34adaa99b6918b36d7fa4a0256a442b74148b7463b31c40c208731c17de0` | **`+1500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `5,691` B |
+| `ethlib-eip8151-paymaster-0x01-vs-0x81a1-divergence` | `eip8151_ecrecover_silenced_while_secp256k1Verifier_hasClaim_accepts` | `0f2aab3f06f3689f62e74250e23ee0c45688968053e89e14006c82b77baafe6e` | **`+2200` pts** | `60% / 40%` (`reserve_bps: 4000`) | `17,115` B |
 
 ---
 
