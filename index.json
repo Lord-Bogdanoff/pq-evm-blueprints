@@ -15,6 +15,23 @@
       "title": "EIP-7918 sharp excess blob gas bound across a change in maximum blob count",
       "status": "credited",
       "points": "225",
+      "walletTotalPoints": {
+        "impact_points": "93",
+        "initial_points": "925",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1018",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "185",
+        "total_award_budgets": "109100",
+        "total_awarded": "107360",
+        "total_impact_points": "2204",
+        "total_initial_points": "105156",
+        "total_note_points": "12000",
+        "total_reserved_points": "1740",
+        "total_returned_points": "20771",
+        "transferable": false
+      },
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-434-b4473be9e71c-84d06b7b11a8.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48170104861",
-      "updatedAt": "2026-12-08T22:30:27.622Z",
+      "updatedAt": "2026-12-08T22:30:33.447Z",
       "commentId": 7532728891,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-433-41f06cd96858-f5f882d64218",
