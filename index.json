@@ -15,6 +15,23 @@
       "title": "EIP-8151 signer-output safety for ERC-2612-style recovery with the Hegotá frame gas meter",
       "status": "credited",
       "points": "2125",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "2125",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "2125",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "785",
+        "total_award_budgets": "99200",
+        "total_awarded": "98990",
+        "total_impact_points": "2204",
+        "total_initial_points": "96786",
+        "total_note_points": "12000",
+        "total_reserved_points": "210",
+        "total_returned_points": "18711",
+        "transferable": false
+      },
       "awardBudget": "2125",
       "initialPaid": "1340",
       "impactReserve": "785",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-424-7ad6c7e9e3a6-fb37f4d81173.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48148764665",
-      "updatedAt": "2026-12-08T20:20:28.653Z",
+      "updatedAt": "2026-12-08T20:20:34.925Z",
       "commentId": 7529486011,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-426-fc4e8d830095-22aebd5da7d4",
