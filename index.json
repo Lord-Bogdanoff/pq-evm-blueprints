@@ -20,13 +20,30 @@
       "impactReserve": "30",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-398-4dc2877fd0fa-83ef5459188a",
+        "status": "provisional",
+        "budget": 30,
+        "band_points": 10,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-366-3d7b65adcd92-dc65286edf74",
+            "points": "20",
+            "reason_excerpt": "Substantive, problem-specific reuse: the earlier artifact proves header preservation and ordered endpoint-byte correctness for the original 24-, 43- and 64-endpoint schedules. The downstream proof explicitly obtains these three guarantees and transports them through overlapping_eq and sameSlice to establish the paired-store schedule's header and payload correctness, including the odd 43-endpoint flush. This supplies the concrete correctness baseline, rather than a citation or generic imported utility. Replacing it would require reproving the original schedule's byte-preservation properties. Th",
+            "reason_hash": "534e6d6805fd745a9e31670227f7c6bcbc3ec387407e6d96de6929cf853f8873"
+          }
+        ],
+        "reason": "Award two bands, totaling 20 points from the existing 30-point reserve. The evidence supports substantive reuse beyond routine infrastructure, but not unusually strong impact warranting band3. The original-schedule theorem and the new paired-schedule transformation have distinct mathematical roles; the supplied evidence does not indicate artificial splitting, circular attribution or duplicate awards. The remaining 10 points return to the downstream contributor. The upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-366-3d7b65adcd92-dc65286edf74"
       ],
       "report": "reports/pr-398-4dc2877fd0fa-83ef5459188a.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48087393989",
-      "updatedAt": "2026-12-08T15:12:25.404Z",
+      "updatedAt": "2026-12-08T15:12:31.519Z",
       "commentId": 7520878083,
       "needsResume": true
     },
