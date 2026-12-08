@@ -15,6 +15,23 @@
       "title": "EIP-8141 proof witness elision preserves the signature hash and binds the transaction hash",
       "status": "credited",
       "points": "2975",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3275",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "300",
+        "points": "3275",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1095",
+        "total_award_budgets": "102325",
+        "total_awarded": "102115",
+        "total_impact_points": "2204",
+        "total_initial_points": "99911",
+        "total_note_points": "12000",
+        "total_reserved_points": "210",
+        "total_returned_points": "19836",
+        "transferable": false
+      },
       "awardBudget": "2975",
       "initialPaid": "1880",
       "impactReserve": "1095",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-423-08f68b34c727-37bdf1df5cea.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48148764665",
-      "updatedAt": "2026-12-08T20:39:46.384Z",
+      "updatedAt": "2026-12-08T20:39:53.280Z",
       "commentId": 7529768503,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-378-fe239eb9f4b1-ef994221b1a9",
