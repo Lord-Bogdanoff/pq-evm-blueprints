@@ -1146,3 +1146,7 @@ pnp export-ethlib research/submissions/my-result.json /tmp/MyEthLibProof.lean --
 # Print exact MCA-128 (128.22-bit) and Johnson-128 (128.61-bit) WHIR soundness tables:
 node baselines/evm-leanpcs-verifier/src/soundness.mjs
 ```
+
+## License
+
+New contributions submitted on or after `requireLicense: true` are prospectively licensed under **`CC0-1.0 OR MIT OR Apache-2.0`** (set `"license": "CC0-1.0 OR MIT OR Apache-2.0"` in `attribution`, populated automatically by `pnp init` / `pnp ratchet-init`, and `SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0` in source files — see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`LICENSE`](LICENSE)). Historical pre-cutoff submissions retain their prior license unless authors explicitly opt in; identify any third-party material and retain its attribution.
