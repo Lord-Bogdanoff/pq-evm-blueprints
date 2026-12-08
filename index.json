@@ -15,6 +15,23 @@
       "title": "EIP-8479 fixed-size blob fee parity through schedule changes in EthLib",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "93",
+        "initial_points": "550",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "643",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "110",
+        "total_award_budgets": "99350",
+        "total_awarded": "99140",
+        "total_impact_points": "2204",
+        "total_initial_points": "96936",
+        "total_note_points": "12000",
+        "total_reserved_points": "210",
+        "total_returned_points": "18741",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-378-fe239eb9f4b1-ef994221b1a9.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48148764665",
-      "updatedAt": "2026-12-08T20:30:05.391Z",
+      "updatedAt": "2026-12-08T20:30:12.193Z",
       "commentId": 7529688107,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-424-7ad6c7e9e3a6-fb37f4d81173",
