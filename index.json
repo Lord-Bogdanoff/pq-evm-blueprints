@@ -15,6 +15,23 @@
       "title": "EIP-8151 vs EIP-8141 paymaster divergence through processMessage and proveClaim: ECRECOVER (0x01) gives no signer for a migrated account, 0x81a1 accepts",
       "status": "credited",
       "points": "3100",
+      "walletTotalPoints": {
+        "impact_points": "1231",
+        "initial_points": "18989",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "20220",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "4889",
+        "total_award_budgets": "97075",
+        "total_awarded": "96865",
+        "total_impact_points": "2204",
+        "total_initial_points": "94661",
+        "total_note_points": "12000",
+        "total_reserved_points": "210",
+        "total_returned_points": "17926",
+        "transferable": false
+      },
       "awardBudget": "3100",
       "initialPaid": "2040",
       "impactReserve": "1060",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-426-fc4e8d830095-22aebd5da7d4.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48145466132",
-      "updatedAt": "2026-12-08T20:01:36.210Z",
+      "updatedAt": "2026-12-08T20:01:43.634Z",
       "commentId": 7529028861,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-420-18966c326fe4-fecc95e2ad02",
