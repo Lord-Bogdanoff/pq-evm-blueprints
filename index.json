@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Coalesce wallet FORS and WOTS compression stores without changing Keccak inputs",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "120",
+      "awardBudget": "150",
+      "initialPaid": "120",
+      "impactReserve": "30",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-366-3d7b65adcd92-dc65286edf74"
       ],
       "report": "reports/pr-398-4dc2877fd0fa-83ef5459188a.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48087393989",
-      "updatedAt": "2026-12-08T15:11:01.862Z",
+      "updatedAt": "2026-12-08T15:11:09.326Z",
       "commentId": 7520878083,
       "needsResume": true
     },
