@@ -15,13 +15,30 @@
       "title": "EIP-8151 k-of-n multisig liveness: owners silenced by the ECRECOVER code check break an ECDSA-only threshold, while ISignatureValidator owners keep it reachable",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "1231",
+        "initial_points": "13614",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "14845",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "3104",
+        "total_award_budgets": "91550",
+        "total_awarded": "91370",
+        "total_impact_points": "2204",
+        "total_initial_points": "89166",
+        "total_note_points": "12000",
+        "total_reserved_points": "180",
+        "total_returned_points": "16141",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-418-9d1c94c300bb-e6d2b8e1557f.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48131973598",
-      "updatedAt": "2026-12-08T18:48:37.810Z",
+      "updatedAt": "2026-12-08T18:48:45.323Z",
       "commentId": 7527054192,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-418-9d1c94c300bb-64f6848c9819",
