@@ -20,11 +20,20 @@
       "impactReserve": "30",
       "reserveReturned": "30",
       "reserveSettled": true,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-430-c708ad855433-6f24fcf339ac",
+        "status": "settled",
+        "budget": 30,
+        "band_points": 10,
+        "paid_points": "0",
+        "returned_points": "30",
+        "allocations": [],
+        "reason": "No verified direct dependency; the unused reserve returns to the result's contributor."
+      },
       "dependencies": [],
       "report": "reports/pr-430-c708ad855433-6f24fcf339ac.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48156943472",
-      "updatedAt": "2026-12-08T21:12:11.306Z",
+      "updatedAt": "2026-12-08T21:12:18.839Z",
       "commentId": 7530729098,
       "needsResume": true
     },
