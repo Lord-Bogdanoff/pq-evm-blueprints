@@ -186,6 +186,13 @@
       "statement_hash": "0f2aab3f06f3689f62e74250e23ee0c45688968053e89e14006c82b77baafe6e",
       "bonus_points": 2200,
       "reserve_bps": 4000
+    },
+    {
+      "id": "ethlib-el-a1-v2-protocol-verifier-secp256k1",
+      "title": "Protocol Verifier Acceptance for Canonical Low-s Secp256k1 Recovery (EL-A1-v2)",
+      "statement_hash": "1c93714c6489d268bccbd775ea9ed5a82d531e86e3b51db058c0a14e8c941986",
+      "bonus_points": 1800,
+      "reserve_bps": 3500
     }
   ]
 }
