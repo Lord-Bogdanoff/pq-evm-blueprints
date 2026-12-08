@@ -20,7 +20,31 @@
       "impactReserve": "1530",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-433-41f06cd96858-f5f882d64218",
+        "status": "provisional",
+        "budget": 1530,
+        "band_points": 510,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-367-cf09ebd86f06-e4fea6142a63",
+            "points": "1020",
+            "reason_excerpt": "Substantive specification-level reuse: the earlier record equates Sphincs.verify with the calldata-based EVM-word acceptance model. The downstream closer applies that equality to turn its bytecode trace's acceptance bit into the required verifier equivalence, while segment proofs use the model's intermediate functions. Replacing this contribution requires rebuilding the scheme-specific correctness bridge, not merely changing an import or invoking generic infrastructure.",
+            "reason_hash": "9a0fac31007038c039d291ae7ec70ed7fef5f98b20abf1073cc04e87072765b6"
+          },
+          {
+            "band": 1,
+            "id": "pr-431-75923eceb33b-2085d79c1cb6",
+            "points": "510",
+            "reason_excerpt": "Useful proof-transfer infrastructure: the downstream closer applies the earlier lifting theorem to its Fusaka Nat-gas trace and checked opcode certificate, obtaining processMessage behavior across the required forks and honest meters; the write-freedom lemma supplies an invariant obligation. This is concrete reuse, conservatively credited as replaceable semantic infrastructure rather than a new cryptographic discovery.",
+            "reason_hash": "6143040eebc2e4611bdd58af8cc5796e82aa18c2e295b68fd38cbcda69573073"
+          }
+        ],
+        "reason": "The allocations use three bands total, paying 1530 points exclusively from the existing reserve; the upfront payout remains unchanged. The KECCAK256 contribution also has demonstrated use for non-word-sized hashes and the wrong-length REVERT path, but receives no allocation under the global ceiling: its standard opcode-execution infrastructure is lower priority than the specification bridge and processMessage transfer. No transitive executor or memory-model credit is duplicated or propagated. The credited artifacts discharge distinct mathematical obligations; the evidence does not establish ci"
+      },
       "dependencies": [
         "pr-367-cf09ebd86f06-e4fea6142a63",
         "pr-381-4ce1e3a93b76-10776e5d029d",
@@ -28,7 +52,7 @@
       ],
       "report": "reports/pr-433-41f06cd96858-f5f882d64218.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48170104861",
-      "updatedAt": "2026-12-08T22:20:46.182Z",
+      "updatedAt": "2026-12-08T22:20:51.988Z",
       "commentId": 7532410256,
       "needsResume": true
     },
