@@ -13,13 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "EIP-8479 LeanDA slice-opening verifier in 953 EVM bytes: returns 1 under processMessage iff leanVM's verifyCellWith accepts every cell, gas in closed form",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-381-4ce1e3a93b76-10776e5d029d",
+        "pr-431-75923eceb33b-2085d79c1cb6"
+      ],
       "report": "reports/pr-438-c08dbb39e688-90b10df2eddb.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48188048917",
-      "updatedAt": "2026-12-08T23:52:42.615Z",
+      "updatedAt": "2026-12-08T23:52:48.185Z",
       "commentId": 7534760936,
       "needsResume": true
     },
