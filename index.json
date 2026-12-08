@@ -15,6 +15,23 @@
       "title": "EIP-8151 k-of-n multisig over processMessage at 0x01: each owner's ECRECOVER run; liveness lost below k live owners, kept via ISignatureValidator",
       "status": "credited",
       "points": "2025",
+      "walletTotalPoints": {
+        "impact_points": "1231",
+        "initial_points": "21014",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "22245",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "5654",
+        "total_award_budgets": "104350",
+        "total_awarded": "104140",
+        "total_impact_points": "2204",
+        "total_initial_points": "101936",
+        "total_note_points": "12000",
+        "total_reserved_points": "210",
+        "total_returned_points": "20601",
+        "transferable": false
+      },
       "awardBudget": "2025",
       "initialPaid": "1260",
       "impactReserve": "765",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-429-539ed8e0331e-ebb27ac218e0.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48156943472",
-      "updatedAt": "2026-12-08T21:02:39.382Z",
+      "updatedAt": "2026-12-08T21:02:46.512Z",
       "commentId": 7530663098,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-428-87b3dad8bfa9-40e36e50223c",
