@@ -20,13 +20,30 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-400-bd67576fb0fd-ac240a90e242",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-286-bcec081d08bb-e03b9c3c0bc0",
+            "points": "30",
+            "reason_excerpt": "Substantive reuse of a specialized correctness result, not merely an import or citation. The downstream proof equates its packed implementation with the earlier prechecked implementation, then applies guard_hoist_exact to establish original-verifier equivalence and exactly 64 accepting chain calls. It also uses the earlier digit extractor to connect the packed sum to the original digit order. Replacing this dependency would require rebuilding the relevant scan-semantics and guard-equivalence proofs, rather than substituting routine infrastructure.",
+            "reason_hash": "485cd60c63cf6befc121553272dac7c8090adbdcb209489b74c9753a387b247d"
+          }
+        ],
+        "reason": "Award two bands, totaling 30 points from the existing 45-point reserve; return the remaining 15 points to the downstream contributor and leave the upfront payout unchanged. The earlier record establishes guard reordering with preserved endpoints and cursor; the downstream result separately proves packed-byte reduction, carry isolation, and agreement with the scalar sum. This supports meaningful reuse without evident artificial splitting, circular attribution, or duplicate awards. The demonstrated impact is substantial but bounded to an incremental implementation refinement, so band3 is not jus"
+      },
       "dependencies": [
         "pr-286-bcec081d08bb-e03b9c3c0bc0"
       ],
       "report": "reports/pr-400-bd67576fb0fd-ac240a90e242.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48094590033",
-      "updatedAt": "2026-12-08T15:48:44.353Z",
+      "updatedAt": "2026-12-08T15:48:50.414Z",
       "commentId": 7521882039,
       "needsResume": true
     },
