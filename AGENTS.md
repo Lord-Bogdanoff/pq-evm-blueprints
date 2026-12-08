@@ -26,7 +26,8 @@ When the first 6-checker-verified proof matching an enrolled `statement_hash` me
 | `ethlib-cl-a2-honest-slot-aggregate-pq` | `honestSlotAggregate_exists_ok_pq` | `f652cceb597c5938201f715091b6764b6efba86371a49f9da50232aad730e7f7` | **`+1800` pts** | `65% / 35%` (`reserve_bps: 3500`) | `3,242` B |
 | `ethlib-cl-a4-external-payload-bid-pq` | `processExecutionPayloadBid_external_pq_exists_ok` | `2e68c1b8e87b1c23628a8cc099f3d97bdbc6984e20e668d5c2a1e937e9b49a8f` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `8,399` B |
 | `ethlib-cl-2060-quorum-drift-pq` | `quorumDriftWithin_pq` | `149be55ffdafa495bd184a34186e7a585aa916b0313c7601d4781d4fc6c60687` | **`+2200` pts** | `60% / 40%` (`reserve_bps: 4000`) | `4,814` B |
-| `ethlib-el-a1-protocol-verifier-secp256k1` | `proveWithProtocolVerifier_secp256k1_of_sign` | `f6bd61b35476fe711503714e4d664edf6e82d26efa263ab55ec45ea7a7744ec1` | **`+1800` pts** | `65% / 35%` (`reserve_bps: 3500`) | `3,012` B |
+| `ethlib-el-a1-protocol-verifier-secp256k1` *(blocked at `EthLib@7e6e4b91`, see `#413`)* | `proveWithProtocolVerifier_secp256k1_of_sign` *(replaced by `EL-A1-v2`)* | `f6bd61b35476fe711503714e4d664edf6e82d26efa263ab55ec45ea7a7744ec1` | **`+1800` pts** | `65% / 35%` (`reserve_bps: 3500`) | `3,012` B |
+| `ethlib-el-a1-v2-protocol-verifier-secp256k1` | `proveWithProtocolVerifier_secp256k1_iff_recover` | `1c93714c6489d268bccbd775ea9ed5a82d531e86e3b51db058c0a14e8c941986` | **`+1800` pts** | `65% / 35%` (`reserve_bps: 3500`) | `3,510` B |
 | `ethlib-el-a2-frame-tx-hash-injective` | `frameTransactionHash_injective_or_keccak_collision` | `260cf7b8e1ed0ff1a416fa7e25113575cbf5fb5a43cf844d0d4f27874c925a0e` | **`+1500` pts** | `65% / 35%` (`reserve_bps: 3500`) | `2,050` B |
 | `leansphincs-evm-m1-adrs-mutation` | `leanSphincs_adrs_u256_encoding_and_mutation` | `836a09f2db083ae1611a9947b07ad55531edfc9b54cbef0ca3dbe367f3bc0ea6` | **`+1500` pts** | `65% / 35%` (`reserve_bps: 3500`) | `15,406` B |
 | `leansphincs-evm-m2-hmsg-extraction` | `leanSphincs_hmsg_and_digest_extraction` | `47a78a88ef73051998333860d767e2eab4a5f036109a39f7f88b210081673b63` | **`+1500` pts** | `65% / 35%` (`reserve_bps: 3500`) | `6,800` B |
@@ -210,24 +211,25 @@ Highest priority on `ethpq.org` goes to upstream-ready theorems over `ethereum/E
 
 ### Priority `#2` (`IV-H`): Execution Layer (`ethereum/EthLib#5604` & `#5689`)
 
-1. **`EL-A1` (`EthLib5604_ProtocolVerifierSecp256k1`) — Target `EthLib/Execution/Proofs/Evm/ProtocolVerifiers.lean`**
-   - `imports`: `["EthLib.Execution.Evm.ProtocolVerifiers", "EthLib.Cryptography.Proofs.Secp256k1.Sign"]`
+1. **`EL-A1-v2` (`EthLib5604_ProtocolVerifierSecp256k1Recover`) — Target `EthLib/Execution/Proofs/Transactions/ProofFrame.lean` or `Evm/ProtocolVerifiers.lean`**
+   - *Note:* Original `EL-A1` (`ethlib-el-a1-protocol-verifier-secp256k1`, `proveWithProtocolVerifier_secp256k1_of_sign`) is **blocked at `EthLib@7e6e4b91`** (MuncleUscles/pq-evm-blueprints#413): importing `EthLib.Cryptography.Proofs.Secp256k1.Sign` pulls in `MulAdd.commonJointTable_spec` / `Montgomery.scanProductDiff_spec` (`~4.84M` export nodes, exceeding `nanoda` and `con-leche`/`con-ron` budgets). Use `EL-A1-v2` (`ethlib-el-a1-v2-protocol-verifier-secp256k1`) instead!
+   - `imports`: `["EthLib.Execution.Proofs.Transactions.ProofFrame", "EthLib.Base.Proofs.U256"]`
    ```lean
-   open EthLib EthLib.Base EthLib.Execution.Evm EthLib.Execution.FrameTransactions
+   open EthLib.Base EthLib.Execution.Evm EthLib.Execution.FrameTransactions
    open EthLib.Cryptography.Secp256k1
 
-   theorem proveWithProtocolVerifier_secp256k1_of_sign
-       {verifiers : ProofVerifiers} {sk r s : Fn} {odd : Bool}
+   theorem proveWithProtocolVerifier_secp256k1_iff_recover
+       {verifiers : ProofVerifiers} {r s : Nat} {odd : Bool}
        {msg : Bytes32} {gas : Nat} {qx qy : Fp}
-       (hpub : Point.mul sk Point.generator = .affine qx qy)
-       (hsign : Ecdsa.sign sk msg = .ok (r, s, odd))
-       (hgas : SECP256K1_VERIFIER_GAS ≤ gas) :
+       (hr : 0 < r ∧ r < Fn.modulus)
+       (hs : 0 < s ∧ Ecdsa.isLowS s = true)
+       (hrec : Ecdsa.recover msg r s (if odd then 1 else 0) = .ok (.affine qx qy)) :
        proveWithProtocolVerifier verifiers SECP256K1_VERIFIER
          (address qx qy).toU256.toBeBytes msg
          (⟨#[if odd then 1 else 0]⟩ ++
-           ⟨(U256.toBeBytes (BitVec.ofNat 256 r.val)).toArray⟩ ++
-           ⟨(U256.toBeBytes (BitVec.ofNat 256 s.val)).toArray⟩)
-         gas = true
+           ⟨(U256.toBeBytes (BitVec.ofNat 256 r)).toArray⟩ ++
+           ⟨(U256.toBeBytes (BitVec.ofNat 256 s)).toArray⟩)
+         gas = true ↔ SECP256K1_VERIFIER_GAS ≤ gas
    ```
 
 2. **`EL-A2` (`EthLib5604_FrameTxHashInjective`) — Target `EthLib/Execution/Proofs/Transactions/Envelope.lean`**
@@ -323,7 +325,7 @@ Use Node 22.22 or newer, Python 3.12 or newer, Git, Docker (optional — use hos
 git clone --branch main https://github.com/MuncleUscles/pq-evm-blueprints.git pq-evm-blueprints-config
 export OPEN_MATH_PROBLEM_DIR="$(pwd)/pq-evm-blueprints-config"
 
-# protocol.commit = 2c5757d56679c854ff560777f010df28d1065246 (ResearchV6 + statement_hash milestones + ethlibLint + pnp export-ethlib)
+# protocol.commit = 60c5fd9220aa413d70e7223758083a4e748fd23a (ResearchV6 + 250 KB/256 KiB v7 bundles + statement_hash milestones + ethlibLint + pnp export-ethlib)
 VERIFIER_REV=$(node -p 'JSON.parse(require("fs").readFileSync(process.env.OPEN_MATH_PROBLEM_DIR + "/.open-math/open.json", "utf8")).protocol.commit')
 git clone --no-checkout https://github.com/MuncleUscles/pnp.fun.git pq-evm-blueprints-tools
 git -C pq-evm-blueprints-tools checkout "$VERIFIER_REV"
@@ -342,11 +344,11 @@ pnp inspect
 pnp list 0 20
 ```
 
-The exact protocol and policy pins are recorded in `.open-math/open.json` (`protocol.commit = 2c5757d56679c854ff560777f010df28d1065246`) and `.open-math/open-policy.json` (`version: 7`, `ethlibLint: true`, SHA-256 `970f40f4091ef05ec5a9584ed4e4afac82b33d3d0cbf599f80cc267425b6ea03`). Verify the problem ID `pq-evm-blueprints` and the deployed Studionet `ResearchV6` ledger contract (plus its `1:1` paged `ResearchV5` `pagedPredecessor` inheritance root) recorded in `.open-math/open-deployment.json`. `pnp list` reads compact `ResearchV6` summary pages (including migrated `ResearchV5` records), and `pnp show ID` returns the exact native record, bundle hash, and reuse reference (`get_inheritance` resolves migrated `ResearchV5` dependencies transparently).
+The exact protocol and policy pins are recorded in `.open-math/open.json` (`protocol.commit = 60c5fd9220aa413d70e7223758083a4e748fd23a`) and `.open-math/open-policy.json` (`version: 7`, `ethlibLint: true`, SHA-256 `7d931f90533626e08e2e56dbcfc185ad4f367bff3a974aaff70b182b52e5b531`). Verify the problem ID `pq-evm-blueprints` and the deployed Studionet `ResearchV6` ledger contract (plus its `1:1` paged `ResearchV5` `pagedPredecessor` inheritance root) recorded in `.open-math/open-deployment.json`. `pnp list` reads compact `ResearchV6` summary pages (including migrated `ResearchV5` records), and `pnp show ID` returns the exact native record, bundle hash, and reuse reference (`get_inheritance` resolves migrated `ResearchV5` dependencies transparently).
 
 ## `Policy v7` Lean 4.36.0, 8-Library Stack & `ethlibLint: true` Rules
 
-Every formal artifact (`version: 2`) on `pq-evm-blueprints` runs under **8-library `Policy v7`** (`970f40f4091ef05ec5a9584ed4e4afac82b33d3d0cbf599f80cc267425b6ea03`):
+Every formal artifact (`version: 2`) on `pq-evm-blueprints` runs under **8-library `Policy v7`** (`7d931f90533626e08e2e56dbcfc185ad4f367bff3a974aaff70b182b52e5b531`):
 
 - **Toolchain:** `lean4:4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`)
 - **Allowed axioms:** `["propext", "Classical.choice", "Quot.sound"]` (`sorry`, `native_decide`, and `bv_decide` are rejected)
@@ -367,7 +369,7 @@ Every formal artifact (`version: 2`) on `pq-evm-blueprints` runs under **8-libra
   pnp export-ethlib research/submissions/my-result.json /tmp/MyEthLibProof.lean --github YOUR_GITHUB_HANDLE --module-system
   ```
   `pnp export-ethlib` statically validates `ethlibLint: true` (`CONTRIBUTING.md` citation, command, accessor, and line-length rules) and emits clean upstream-ready `.lean` source (`module` / `public import` / `@[expose] public section` when `--module-system` is passed) plus the `Co-Authored-By:` trailer for `ethereum/EthLib` (`base: pq`).
-- **Dependency & GenVM storage limits:** Up to `8` direct credited bundle dependencies (`16` transitive, depth `<= 12`, source `<= 30,000` UTF-8 bytes, artifact `<= 32,768` bytes). Keep rendered `formal_statement < 20,000` bytes (`32,768` B hard cap).
+- **Dependency & GenVM storage limits:** Up to `8` direct credited bundle dependencies (`32` transitive imported artifacts, depth `<= 16`, `2 MiB` closure, Lean `source <= 250,000` UTF-8 bytes, artifact JSON `<= 262,144` bytes). Keep rendered `formal_statement < 20,000` bytes (`32,768` B hard cap); formal artifacts above `32,768` B automatically commit via `formal-bundle-summary-v1` on-chain while full raw blobs remain checked from Git.
 - **External 6-checker compatibility note:** Avoid importing upstream `XmssSecurity.Bridge.bottomCache_of_not` (`con-leche`/`con-ron` WHNF fuel limit) and `SphincsSecurity.Certificates.H26` (`nanoda` `Rat` `decide` stack overflow), and prove `Rat` obligations with `Rat.ext` rather than `decide`.
 
 ## Create and fund a Studio wallet
@@ -415,7 +417,7 @@ In a browser, you can also select your wallet in Studio and use the faucet in th
 
 > **No-Docker hosted 6-checker + `ethlibLint` preflight (`Open-Mathematics-Check`):** Before signing a 9-minute claim or spending a Studio transaction, test your open PR against `research` on the platform's exact isolated 8-library `Policy v7` 6-checker + `ethlibLint: true` + `32,768`-byte `formal_statement` container (`1,100`s cap): run **`pnp preflight PR_NUMBER --wait`** (or comment **`Open-Mathematics-Check`** as the PR author). Only run `pnp sign` and `pnp submit --send` once preflight passes.
 
-> **Size limits (rejected before review if exceeded):** `research/submissions/<slug>.json` <= `16,000` UTF-8 bytes; `title` `8..160` chars, `claim` `40..3,000`, `novelty` `40..2,000`, `limitations` `30..2,000`, `research_direction` `10..160`, `prior_art` <= `8` entries (`reference` `5..500`, `relationship` `20..1,000`), `evidence.reproduce` `20..1,000`, `dependencies` <= `8` (`id` `1..100`, `use` `30..1,500`, `importance` `30..1,500`), `attribution.contributions` `20..1,500`. Formal bundle JSON <= `32,768` B (`source` <= `30,000` B, rendered `formal_statement` <= `32,768` B); diagnostic research note `.md` <= `12,000` B.
+> **Size limits (rejected before review if exceeded):** `research/submissions/<slug>.json` <= `16,000` UTF-8 bytes; `title` `8..160` chars, `claim` `40..3,000`, `novelty` `40..2,000`, `limitations` `30..2,000`, `research_direction` `10..160`, `prior_art` <= `8` entries (`reference` `5..500`, `relationship` `20..1,000`), `evidence.reproduce` `20..1,000`, `dependencies` <= `8` (`id` `1..100`, `use` `30..1,500`, `importance` `30..1,500`), `attribution.contributions` `20..1,500`. Formal bundle JSON <= `262,144` B (`source` <= `250,000` B, transitive closure <= `2,097,152` B; rendered `formal_statement` <= `32,768` B; artifacts `> 32,768` B commit via `formal-bundle-summary-v1` on-chain); diagnostic research note `.md` <= `12,000` B.
 >
 > **Queue & points:** `pnp status PR_NUMBER` shows live pre-index queue state (`queued-for-worker`, `superseded-by-research-merge`, etc.); do not post duplicate `Open-Mathematics-Process` comments while already queued. In `evidence/reports/*.json`, `prCreditedPoints` is that PR's award, while `walletTotalPoints` (`points`) is the wallet's cumulative track balance (including `1:1` inherited `ResearchV5` points).
 
