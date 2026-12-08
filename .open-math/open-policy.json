@@ -158,6 +158,34 @@
       "statement_hash": "6db6245d7e3d92c89f84086ec57004ea86d8f555b51a5405d129b2f811a38ba2",
       "bonus_points": 2500,
       "reserve_bps": 4000
+    },
+    {
+      "id": "ethlib-eip8141-proof-frame-elision-bridge",
+      "title": "EIP-8141/8288 Proof-Frame Signature-Hash Witness Elision Invariance & Anchored TxHash Binding",
+      "statement_hash": "0c93f55c4aa2ebb5b3e884c4d444c721a470b85b47a08110482e595abd29e71f",
+      "bonus_points": 2500,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "ethlib-eip8151-erc2612-ecrecover-brick",
+      "title": "EIP-8151 ERC-2612/Permit2 Counterparty Silencing & Contract-Fallback Requirement",
+      "statement_hash": "3a62fb5f5ae490044ea3886529733835f3780e4c155cada0f6ed0b80d3129901",
+      "bonus_points": 1800,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "ethlib-eip8151-multisig-threshold-liveness",
+      "title": "EIP-8151 Multisig k-of-n Threshold Liveness & Safe ISignatureValidator Survival",
+      "statement_hash": "a0ed34adaa99b6918b36d7fa4a0256a442b74148b7463b31c40c208731c17de0",
+      "bonus_points": 1500,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "ethlib-eip8151-paymaster-0x01-vs-0x81a1-divergence",
+      "title": "EIP-8151 Paymaster 0x01 Silencing vs. EIP-8141 0x81a1 SECP256K1_VERIFIER Divergence",
+      "statement_hash": "0f2aab3f06f3689f62e74250e23ee0c45688968053e89e14006c82b77baafe6e",
+      "bonus_points": 2200,
+      "reserve_bps": 4000
     }
   ]
 }

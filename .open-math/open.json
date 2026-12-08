@@ -20,7 +20,7 @@
   },
   "policy": {
     "path": ".open-math/open-policy.json",
-    "sha256": "0d93cd68637730f98b4f9647e7cba9ff7c3400dd80beb05a3de5cff4bc1e28bc"
+    "sha256": "dd2ec2bf74f5100944406b711e69106912dda4f9b1fd4b120abb4629a2906d6f"
   },
   "requireLicense": true
 }

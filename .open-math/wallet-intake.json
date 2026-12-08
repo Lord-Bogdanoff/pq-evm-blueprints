@@ -1,15 +1,15 @@
 {
   "chainId": 61999,
-  "contract": "0xE5dA3b88186f714bb1E4C232dFAcd318b755f5e9",
+  "contract": "0xaBdf9bF90e18E8518271e09F5eb62ac103d8AdAd",
   "deployer": "0xCf2497c49C2eb7702515757ED0B7aff97aCdcF51",
-  "deploymentTx": "0x4c28f75aed2608dfc987fc8c2de1539f918d41bf968842af26dde4e50c028fcf",
+  "deploymentTx": "0xcabf6314a8f986f9cea788094c20ef79a4b8337d17fa4ec1b1f15455a40550c6",
   "codeHash": "8a843bb389bb19dfe9eab000a132934428b01ea2eeeeb9ea4e9d0c96bb347370",
   "config": {
     "version": "wallet-intake-v1",
     "problem": "pq-evm-blueprints",
     "repository": "MuncleUscles/pq-evm-blueprints",
     "ledger": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
-    "policy": "0d93cd68637730f98b4f9647e7cba9ff7c3400dd80beb05a3de5cff4bc1e28bc"
+    "policy": "dd2ec2bf74f5100944406b711e69106912dda4f9b1fd4b120abb4629a2906d6f"
   },
   "clientCommit": "4c80dadc7073df612006e5cb673d9873a8c0d321"
 }

@@ -23,7 +23,7 @@
 
 ## ★ Enrolled `0`-Self-`Def` Milestone Jackpots (`statement_hash` Registry)
 
-All 14 enrolled frontier milestones below (including 3 newly enrolled Hegotá / `M5-v2` / `EIP-8151` / `EIP-8141` contract `PROOF`-frame jackpots; note original `M5` was diagnosed in `#364` and repaired by `leansphincs-evm-m5-v2-honest-meter-verify`) were compiled with `lean --trust=0 -DwarningAsError=true` (`lean4:v4.36.0`), exported via `leanexport` (NDJSON `3.1.0`), and hashed via `full_lean.export.semantics()` (`self_defs == 0`, `ethlibLint: true` clean). Because `self_defs == 0`, each enrolled `statement_hash` depends strictly on the normalized kernel type of the target theorem and is invariant under bundle namespace `B_<sha256>`, helper lemmas, and proof terms.
+All 18 enrolled frontier milestones below (including `ethlib-eip8141-proof-frame-elision-bridge` moved from `verified-ethereum`, plus the 3 newly enrolled Hegotá `EIP-8151` safety & `0x01`-vs-`0x81a1` divergence jackpots; note original `M5` was diagnosed in `#364` and repaired by `leansphincs-evm-m5-v2-honest-meter-verify`) were compiled with `lean --trust=0 -DwarningAsError=true` (`lean4:v4.36.0`), exported via `leanexport` (NDJSON `3.1.0`), and hashed via `full_lean.export.semantics()` (`self_defs == 0`, `ethlibLint: true` clean). Because `self_defs == 0`, each enrolled `statement_hash` depends strictly on the normalized kernel type of the target theorem and is invariant under bundle namespace `B_<sha256>`, helper lemmas, and proof terms.
 
 **Lightning DAG Settlement Split (`reserve_bps`):** When the first 6-checker-verified proof matching an enrolled `statement_hash` merges into `research`, the `ResearchV6` ledger awards nontransferable `bonus_points` on top of normal merit adjudication: `(10000 - reserve_bps) / 100`% credits immediately to the milestone closer, while `reserve_bps / 100`% routes automatically up the verified proof-body dependency DAG (`proof_body_uses`) to credited prerequisite lemma authors (or stays with the closer on a self-contained `dependencies: []` proof). Check live claim status via `pnp inspect` or `get_milestones()`.
 
@@ -43,8 +43,12 @@ All 14 enrolled frontier milestones below (including 3 newly enrolled Hegotá / 
 | `leansphincs-evm-m5-v2-honest-meter-verify` | `leanSphincs_evm_processMessage_honest_meter_iff_verify` | `f0933a7139d7301ee8105349be84948fee8eeee8e6984bf296685e3607a218ab` | **`+3000` pts** | `55% / 45%` (`reserve_bps: 4500`) | `15,313` B |
 | `ethlib-eip8151-ecrecover-optin-isolation` | `processMessage_ecrecover_eip8151_optin_isolation` | `66666ab552a884abeb78a6571c81721db8b0e2d4554120064219f068b73f024c` | **`+2200` pts** | `60% / 40%` (`reserve_bps: 4000`) | `15,536` B |
 | `ethlib-eip8141-contract-proof-frame-isolation` | `executeFrame_contract_proofFrame_isolation` | `6db6245d7e3d92c89f84086ec57004ea86d8f555b51a5405d129b2f811a38ba2` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `17,583` B |
+| `ethlib-eip8141-proof-frame-elision-bridge` | `frameSignatureHash_elision_and_witnessHash_binding` | `0c93f55c4aa2ebb5b3e884c4d444c721a470b85b47a08110482e595abd29e71f` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `21,970` B |
+| `ethlib-eip8151-erc2612-ecrecover-brick` | `processMessage_ecrecover_pqAccount_denies_erc2612_replay` | `3a62fb5f5ae490044ea3886529733835f3780e4c155cada0f6ed0b80d3129901` | **`+1800` pts** | `60% / 40%` (`reserve_bps: 4000`) | `13,092` B |
+| `ethlib-eip8151-multisig-threshold-liveness` | `multisig_ecrecover_liveness_of_pq_migration` | `a0ed34adaa99b6918b36d7fa4a0256a442b74148b7463b31c40c208731c17de0` | **`+1500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `5,691` B |
+| `ethlib-eip8151-paymaster-0x01-vs-0x81a1-divergence` | `eip8151_ecrecover_silenced_while_secp256k1Verifier_hasClaim_accepts` | `0f2aab3f06f3689f62e74250e23ee0c45688968053e89e14006c82b77baafe6e` | **`+2200` pts** | `60% / 40%` (`reserve_bps: 4000`) | `17,115` B |
 
-> All `11` Lean 4.36.0 theorem signatures above appear verbatim in the sections below (`CL-A3` `#325`, `EL-A3` `#327`, and `EL-A4` `#332` have already been settled on `research`).
+> All `15` active Lean 4.36.0 theorem signatures above appear verbatim in the sections below (`CL-A3` `#325`, `EL-A3` `#327`, and `EL-A4` `#332` have already been settled on `research`).
 
 ---
 
@@ -245,6 +249,210 @@ theorem executeFrame_contract_proofFrame_isolation
         outcome.run.journal = run.journal ∧
         SameWrites outcome.run.state run.state ∧
         (outcome.receipt.status = .success ↔ ended.val.error = none)
+```
+
+#### `ethlib-eip8141-proof-frame-elision-bridge` — EIP-8141/8288 Proof-Frame Signature-Hash Witness Elision Invariance & Anchored TxHash Binding
+- **Enrolled `statement_hash`:** `0c93f55c4aa2ebb5b3e884c4d444c721a470b85b47a08110482e595abd29e71f` (`self_defs = 0`, `21,970` B canonical; moved from `verified-ethereum#404`)
+- **Milestone Jackpot:** **`+2500` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports:
+--   EthLib.Execution.Transactions.FrameValidity
+--   EthLib.Execution.Proofs.FrameTransactions.Codec
+
+open EthLib.Base
+open EthLib.Cryptography.Hash.Keccak
+open EthLib.Execution.FrameTransactions
+open EthLib.Execution.Transactions
+open EthLib.Serialization.Rlp
+
+theorem frameSignatureHash_elision_and_witnessHash_binding
+    {fork : Fork} {tx1 tx2 : FrameTransaction}
+    {v1 v2 : FrameValidation}
+    (hv1 : validateFrameTransaction fork tx1 = .ok v1)
+    (hv2 : validateFrameTransaction fork tx2 = .ok v2)
+    (hchain : tx1.chainId = tx2.chainId)
+    (hkeys : tx1.nonceKeys = tx2.nonceKeys)
+    (hseq : tx1.nonceSeq = tx2.nonceSeq)
+    (hsender : tx1.sender = tx2.sender)
+    (hfees : tx1.fees = tx2.fees)
+    (hblobs : tx1.blobVersionedHashes = tx2.blobVersionedHashes)
+    (hlen : tx1.frames.length = tx2.frames.length)
+    (hframes : ∀ p ∈ List.zip tx1.frames tx2.frames,
+      (p.1.mode = .proof →
+        p.2.mode = .proof ∧
+        p.1.flags = p.2.flags ∧
+        p.1.flags.proofCommit = false ∧
+        p.1.target = p.2.target ∧
+        p.1.limits = p.2.limits ∧
+        p.1.value = p.2.value ∧
+        p.1.data.extract 0 PROOF_CLAIM_LENGTH =
+          p.2.data.extract 0 PROOF_CLAIM_LENGTH ∧
+        p.1.data.size = p.2.data.size) ∧
+      (p.1.mode ≠ .proof → p.1 = p.2)) :
+    frameSignatureHash tx1 = .ok v1.signatureHash ∧
+      frameSignatureHash tx2 = .ok v2.signatureHash ∧
+      v1.signatureHash = v2.signatureHash ∧
+      (∀ p ∈ List.zip tx1.frames tx2.frames,
+        p.1.mode = .proof →
+          (p.1.resolveClaim (U256.fromBeBytes v1.signatureHash)).1 =
+            (p.2.resolveClaim (U256.fromBeBytes v2.signatureHash)).1 ∧
+          (p.1.resolveClaim (U256.fromBeBytes v1.signatureHash)).2.1 =
+            (p.2.resolveClaim (U256.fromBeBytes v2.signatureHash)).2.1) ∧
+      (∀ digest : Hash32,
+        frameTransactionHash tx1 = .ok digest →
+        frameTransactionHash tx2 = .ok digest →
+          tx1 = tx2 ∨
+          (∃ p ∈ List.zip tx1.frames tx2.frames,
+            p.1.mode = .proof ∧
+            p.1.data.extract PROOF_CLAIM_LENGTH p.1.data.size ≠
+              p.2.data.extract PROOF_CLAIM_LENGTH p.2.data.size ∧
+            keccak256 (p.1.data.extract PROOF_CLAIM_LENGTH p.1.data.size) =
+              keccak256 (p.2.data.extract PROOF_CLAIM_LENGTH p.2.data.size)) ∨
+          (let d1 := (tx1.frames.filter (·.mode = .proof)).map fun f =>
+            keccak256 (f.data.extract PROOF_CLAIM_LENGTH f.data.size)
+           let d2 := (tx2.frames.filter (·.mode = .proof)).map fun f =>
+            keccak256 (f.data.extract PROOF_CLAIM_LENGTH f.data.size)
+           let b1 := d1.foldl (fun acc d => acc ++ ⟨d.toArray⟩) ByteArray.empty
+           let b2 := d2.foldl (fun acc d => acc ++ ⟨d.toArray⟩) ByteArray.empty
+           b1 ≠ b2 ∧ keccak256 b1 = keccak256 b2) ∨
+          (∃ r1 r2 : ByteArray,
+            encode (.list [Codec.toItem v1.signatureHash,
+              Codec.toItem (frameWitnessHash tx1)]) = .ok r1 ∧
+            encode (.list [Codec.toItem v2.signatureHash,
+              Codec.toItem (frameWitnessHash tx2)]) = .ok r2 ∧
+            typedBytes FRAME_TX_TYPE r1 ≠ typedBytes FRAME_TX_TYPE r2 ∧
+            keccak256 (typedBytes FRAME_TX_TYPE r1) =
+              keccak256 (typedBytes FRAME_TX_TYPE r2)))
+```
+
+#### `ethlib-eip8151-erc2612-ecrecover-brick` — EIP-8151 ERC-2612/Permit2 Counterparty Silencing & Contract-Fallback Requirement
+- **Enrolled `statement_hash`:** `3a62fb5f5ae490044ea3886529733835f3780e4c155cada0f6ed0b80d3129901` (`self_defs = 0`, `13,092` B canonical)
+- **Milestone Jackpot:** **`+1800` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports:
+--   EthLib.Execution.Evm.Machine.FrameGas
+--   EthLib.Execution.Proofs.Evm.Call.MessageCall
+--   EthLib.Execution.Proofs.Evm.Precompiles.Ecrecover
+--   EthLib.Execution.Proofs.State.Tracker
+
+open EthLib.Base
+open EthLib.Execution.Evm
+open EthLib.Execution.State
+
+theorem processMessage_ecrecover_pqAccount_denies_erc2612_replay
+    {fork : Fork} {message : EthLib.Execution.Evm.Message fork}
+    {state : TransactionState} {substate : Substate}
+    {signer : Address} {signerCode : ByteArray}
+    (hfork : .hegota ≤ fork)
+    (hval : message.value = 0)
+    (hnotProto : message.codeAddress.filter (isProtocolVerifier fork) = none)
+    (hpre : precompileAddress fork message = some 0x01)
+    (hdis : message.disablePrecompiles = false)
+    (hrec : Precompiles.Ecrecover.outputSigner
+      (Precompiles.Ecrecover.compute message.data) = some signer)
+    (hcode : state.getCode (state.getAccount signer).codeHash = Except.ok signerCode)
+    (hgas : Precompiles.Ecrecover.GAS_ECRECOVER +
+      externalBaseCost fork (signer ∉ substate.accessedAddresses) ≤ message.gas) :
+    ∃ ended : { evm : Evm fork FrameGasMeter // GasMeter.gasHeld evm.gas ≤ message.gas },
+      processMessage (Meter := FrameGasMeter) fork message state substate = Except.ok ended ∧
+      ended.val.error = none ∧
+      ((signerCode.isEmpty = false ∧ isValidDelegation signerCode = false) →
+        ended.val.output = ByteArray.empty ∧
+        Precompiles.Ecrecover.outputSigner ended.val.output = none ∧
+        ended.val.output ≠ ⟨(List.replicate 12 0 ++ signer.toList).toArray⟩) ∧
+      ((signerCode.isEmpty = true ∨ isValidDelegation signerCode = true) →
+        Precompiles.Ecrecover.outputSigner ended.val.output = some signer)
+```
+
+#### `ethlib-eip8151-multisig-threshold-liveness` — EIP-8151 Multisig k-of-n Threshold Liveness & Safe ISignatureValidator Survival
+- **Enrolled `statement_hash`:** `a0ed34adaa99b6918b36d7fa4a0256a442b74148b7463b31c40c208731c17de0` (`self_defs = 0`, `5,691` B canonical)
+- **Milestone Jackpot:** **`+1500` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports:
+--   EthLib.Execution.Proofs.Evm.Call.MessageCall
+
+open EthLib.Base
+open EthLib.Execution.Evm
+
+theorem multisig_ecrecover_liveness_of_pq_migration
+    (k : Nat) (owners : List (Address × ByteArray × Bool)) :
+    ((owners.countP fun entry => entry.2.1.isEmpty || isValidDelegation entry.2.1) < k →
+      (owners.countP fun entry =>
+        entry.2.2 && (entry.2.1.isEmpty || isValidDelegation entry.2.1)) < k) ∧
+    (k = owners.length →
+      (∃ entry ∈ owners, entry.2.1.isEmpty = false ∧ isValidDelegation entry.2.1 = false) →
+      (owners.countP fun entry =>
+        entry.2.2 && (entry.2.1.isEmpty || isValidDelegation entry.2.1)) < k) ∧
+    ((k ≤ owners.length ∧
+        ∀ entry ∈ owners,
+          (entry.2.1.isEmpty = false ∧ isValidDelegation entry.2.1 = false) →
+            entry.2.2 = false) →
+      k ≤ owners.countP fun entry =>
+        (!entry.2.2) || entry.2.1.isEmpty || isValidDelegation entry.2.1)
+```
+
+#### `ethlib-eip8151-paymaster-0x01-vs-0x81a1-divergence` — EIP-8151 Paymaster 0x01 Silencing vs. EIP-8141 0x81a1 SECP256K1_VERIFIER Divergence
+> Formalizes the paymaster replay divergence raised in `ethereum/EIPs#12803#discussion_r4818902442`.
+- **Enrolled `statement_hash`:** `0f2aab3f06f3689f62e74250e23ee0c45688968053e89e14006c82b77baafe6e` (`self_defs = 0`, `17,115` B canonical)
+- **Milestone Jackpot:** **`+2200` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports:
+--   EthLib.Execution.Proofs.Transactions.ProofFrame
+--   EthLib.Execution.Proofs.Evm.Call.MessageCall
+--   EthLib.Execution.Proofs.Evm.Precompiles.Ecrecover
+--   EthLib.Execution.Proofs.State.Tracker
+--   EthLib.Execution.Evm.Machine.FrameGas
+--   EthLib.Base.Proofs.U256
+
+open EthLib.Base
+open EthLib.Cryptography.Secp256k1
+open EthLib.Execution.Evm
+open EthLib.Execution.FrameTransactions
+open EthLib.Execution.State
+open EthLib.Execution.Transactions
+
+theorem eip8151_ecrecover_silenced_while_secp256k1Verifier_hasClaim_accepts
+    {fork : Fork} {r s : Nat} {odd : Bool} {msg : Bytes32} {qx qy : Fp}
+    {state : TransactionState} {substate : Substate}
+    {message : EthLib.Execution.Evm.Message fork} {signerCode : ByteArray}
+    {blockEnv : BlockEnvironment fork} {env : FrameTxEnv}
+    {gasPrice : Nat} {precompiles : Address → Option Address}
+    {index : Nat} {frame : Frame} {run : FrameRun}
+    (hfork : .hegota ≤ fork)
+    (hr : 0 < r ∧ r < Fn.modulus)
+    (hs : 0 < s ∧ Ecdsa.isLowS s = true)
+    (hrec_ecdsa : Ecdsa.recover msg r s (if odd then 1 else 0) = Except.ok (.affine qx qy))
+    (hval : message.value = 0)
+    (hnotProto : message.codeAddress.filter (isProtocolVerifier fork) = none)
+    (hpre : precompileAddress fork message = some 0x01)
+    (hdis : message.disablePrecompiles = false)
+    (hdata : message.data = Precompiles.Ecrecover.callData msg (if odd then 28 else 27) r s)
+    (hcode : state.getCode (state.getAccount (address qx qy)).codeHash = Except.ok signerCode)
+    (hretired : signerCode.isEmpty = false ∧ isValidDelegation signerCode = false)
+    (hgas : Precompiles.Ecrecover.GAS_ECRECOVER +
+      externalBaseCost fork ((address qx qy) ∉ substate.accessedAddresses) ≤ message.gas)
+    (hproofFrame : frame ∈ env.tx.frames)
+    (hmode : frame.mode = .proof)
+    (htarget : env.tx.resolveTarget frame = SECP256K1_VERIFIER)
+    (hfdata : frame.data =
+      ⟨(address qx qy).toU256.toBeBytes.toArray⟩ ++ ⟨msg.toArray⟩ ++
+        ⟨#[if odd then (1 : UInt8) else 0] ++
+          (ByteOrder.toBE 32 r).toArray ++ (ByteOrder.toBE 32 s).toArray⟩)
+    (hnonzero : claimWord frame.data 32 ≠ 0)
+    (hbudget : accountAccessCost fork false + SECP256K1_VERIFIER_GAS ≤
+      frame.limits.execution.toNat) :
+    (∃ ended : { evm : Evm fork FrameGasMeter // GasMeter.gasHeld evm.gas ≤ message.gas },
+      processMessage (Meter := FrameGasMeter) fork message state substate = Except.ok ended ∧
+      ended.val.output = ByteArray.empty ∧
+      Precompiles.Ecrecover.outputSigner ended.val.output = none) ∧
+    (proveClaim fork blockEnv env gasPrice precompiles index frame run =
+        Except.ok (true, run.state) ∧
+      env.hasClaim SECP256K1_VERIFIER.toU256 (address qx qy).toU256
+        (U256.fromBeBytes msg) = true)
 ```
 
 ### Priority `#1` (`Challenge IV-G`): `ethereum/EthLib#5566`, `#5627` & `#2060` — Consensus Layer (Post-Quantum Gasper & `leanXMSS` on `pq@7e6e4b9152`)
