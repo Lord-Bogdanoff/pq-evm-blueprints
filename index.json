@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Evaluate the radix-4 wallet WOTS+C guard with a packed byte reduction",
       "status": "credited",
-      "points": "180",
+      "points": "195",
       "walletTotalPoints": {
         "impact_points": "20",
         "initial_points": "760",
@@ -35,15 +35,15 @@
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "15",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-400-bd67576fb0fd-ac240a90e242",
-        "status": "provisional",
+        "status": "settled",
         "budget": 45,
         "band_points": 15,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "30",
+        "returned_points": "15",
         "allocations": [
           {
             "band": 2,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-400-bd67576fb0fd-ac240a90e242.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48094918576",
-      "updatedAt": "2026-12-08T15:53:15.160Z",
+      "updatedAt": "2026-12-08T15:53:21.801Z",
       "commentId": 7521882039,
       "needsResume": true
     },
