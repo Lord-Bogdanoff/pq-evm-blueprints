@@ -36,13 +36,13 @@
       "initialPaid": "2370",
       "impactReserve": "1530",
       "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-433-41f06cd96858-f5f882d64218",
-        "status": "provisional",
+        "status": "settled",
         "budget": 1530,
         "band_points": 510,
-        "paid_points": "0",
+        "paid_points": "1530",
         "returned_points": "0",
         "allocations": [
           {
@@ -69,7 +69,7 @@
       ],
       "report": "reports/pr-433-41f06cd96858-f5f882d64218.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48170104861",
-      "updatedAt": "2026-12-08T22:32:07.072Z",
+      "updatedAt": "2026-12-08T22:32:14.235Z",
       "commentId": 7532410256,
       "needsResume": true
     },
