@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Evaluate the radix-4 wallet WOTS+C guard with a packed byte reduction",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-286-bcec081d08bb-e03b9c3c0bc0"
+      ],
       "report": "reports/pr-400-bd67576fb0fd-ac240a90e242.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48094590033",
-      "updatedAt": "2026-12-08T15:39:46.341Z",
+      "updatedAt": "2026-12-08T15:39:51.460Z",
       "commentId": 7521882039,
       "needsResume": true
     },
