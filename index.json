@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "W3C.LeanSphincs464128QromSufCma: the recorded replay of the quantum adversary's own steps is a classical adversary of the same budget",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-432-f20afdfd523d-4ae5239b7803.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48166348923",
-      "updatedAt": "2026-12-08T21:46:40.545Z",
+      "updatedAt": "2026-12-08T21:46:47.491Z",
       "commentId": 7531913470,
       "needsResume": true
     },
