@@ -15,6 +15,23 @@
       "title": "processMessage under any honest gas meter, at every fork from Dencun, returns the halting Nat-gas Fusaka run of EVM code in a 22-opcode subset",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "1231",
+        "initial_points": "21489",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "22720",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "5749",
+        "total_award_budgets": "104975",
+        "total_awarded": "104765",
+        "total_impact_points": "2204",
+        "total_initial_points": "102561",
+        "total_note_points": "12000",
+        "total_reserved_points": "210",
+        "total_returned_points": "20726",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-431-75923eceb33b-2085d79c1cb6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48156943472",
-      "updatedAt": "2026-12-08T21:22:04.923Z",
+      "updatedAt": "2026-12-08T21:22:11.387Z",
       "commentId": 7531159515,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-430-c708ad855433-6f24fcf339ac",
