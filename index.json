@@ -15,6 +15,23 @@
       "title": "EL-A1-v2 (EthLib#5604): EIP-8141 verifier 0x81a1 accepts every canonical low-s secp256k1 signature that recovers to the claimed address, iff gas >= 3000",
       "status": "credited",
       "points": "2275",
+      "walletTotalPoints": {
+        "impact_points": "1231",
+        "initial_points": "15889",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "17120",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "3829",
+        "total_award_budgets": "93975",
+        "total_awarded": "93765",
+        "total_impact_points": "2204",
+        "total_initial_points": "91561",
+        "total_note_points": "12000",
+        "total_reserved_points": "210",
+        "total_returned_points": "16866",
+        "transferable": false
+      },
       "awardBudget": "2275",
       "initialPaid": "1550",
       "impactReserve": "725",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-420-18966c326fe4-fecc95e2ad02.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48139244220",
-      "updatedAt": "2026-12-08T19:33:21.577Z",
+      "updatedAt": "2026-12-08T19:33:27.724Z",
       "commentId": 7528130795,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-271-d4454e897224-37e47f893551",
