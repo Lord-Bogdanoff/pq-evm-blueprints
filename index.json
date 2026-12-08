@@ -15,6 +15,23 @@
       "title": "EIP-7918 reserve switch direction at the child blob gas cap",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "93",
+        "initial_points": "1400",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1493",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "280",
+        "total_award_budgets": "109575",
+        "total_awarded": "109365",
+        "total_impact_points": "3734",
+        "total_initial_points": "105631",
+        "total_note_points": "12000",
+        "total_reserved_points": "210",
+        "total_returned_points": "20866",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-436-7ba1e0c15c0f-63efa9177fc6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48183305835",
-      "updatedAt": "2026-12-08T23:20:20.716Z",
+      "updatedAt": "2026-12-08T23:20:26.051Z",
       "commentId": 7534139873,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-435-210a6b01ce17-9b9b71d3d182",
