@@ -14,16 +14,16 @@
 - [`MuncleUscles/post-quantum-signatures`](https://github.com/MuncleUscles/post-quantum-signatures) — `SPHINCS-` / `XMSS` byte & gas floors (`III-C` featured flagship) (`Policy v6`)
 - [`MuncleUscles/verified-ethereum`](https://github.com/MuncleUscles/verified-ethereum) — `leanVM` guest/transcript & PQ EIP conformance/soundness (`Policy v6`)
 
-`ResearchV6` / 8-library `Policy v7` formalization and quantitative optimization repository for [ethpq.org](https://ethpq.org/) (powered by [pnp.fun](https://pnp.fun), protocol commit `60c5fd9220aa413d70e7223758083a4e748fd23a`), uniting **six-checker Lean 4.36.0 proofs** directly over [`ethereum/EthLib@pq`](https://github.com/ethereum/EthLib/tree/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c) (`7e6e4b91`), [`leanEthereum/leanVM`](https://github.com/leanEthereum/leanVM/tree/b813e6792f81be77b6b6bef8baae539a0426fe48) (`b813e679`), [`Verified-zkEVM/CompPoly`](https://github.com/Verified-zkEVM/CompPoly/tree/afb9b1363984a70f10e24bd597f6ff40ebc8afbb) (`afb9b136`), [`lean-crypto-foundations/QuantumFoundations`](https://github.com/lean-crypto-foundations/QuantumFoundations/tree/5ecbeec205ce3e9e4a5b7cb900c181884856ba19) (`5ecbeec2`), [`Verified-zkEVM/VCVio`](https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34) (`de1c84d6`), [`Verified-zkEVM/PolyFun`](https://github.com/Verified-zkEVM/PolyFun/tree/7f64d8b21a0e52d5f84b1a9477e9e65e44edf429) (`7f64d8b2`), [`leanEthereum/ots.golf-dev`](https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c) (`8b140a99`), and [`Verified-zkEVM/riscv-zkvm`](https://github.com/Verified-zkEVM/riscv-zkvm/tree/b878729f3e58629819283635240d021b5f6c21ac) (`b878729f`) with **reproducible `revm` / Glamsterdam (`16` gas/byte) EVM verifier benchmarks** and **`1:1` paged `ResearchV5` dependency inheritance**.
+`ResearchV6` / 8-library `Policy v7` formalization and quantitative optimization repository for [ethpq.org](https://ethpq.org/) (powered by [pnp.fun](https://pnp.fun), protocol commit `bbc8ea8ac7a7b9c856eaedb01a9b18baa63c4c0a`), uniting **six-checker Lean 4.36.0 proofs** directly over [`ethereum/EthLib@pq`](https://github.com/ethereum/EthLib/tree/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c) (`7e6e4b91`), [`leanEthereum/leanVM`](https://github.com/leanEthereum/leanVM/tree/b813e6792f81be77b6b6bef8baae539a0426fe48) (`b813e679`), [`Verified-zkEVM/CompPoly`](https://github.com/Verified-zkEVM/CompPoly/tree/afb9b1363984a70f10e24bd597f6ff40ebc8afbb) (`afb9b136`), [`lean-crypto-foundations/QuantumFoundations`](https://github.com/lean-crypto-foundations/QuantumFoundations/tree/5ecbeec205ce3e9e4a5b7cb900c181884856ba19) (`5ecbeec2`), [`Verified-zkEVM/VCVio`](https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34) (`de1c84d6`), [`Verified-zkEVM/PolyFun`](https://github.com/Verified-zkEVM/PolyFun/tree/7f64d8b21a0e52d5f84b1a9477e9e65e44edf429) (`7f64d8b2`), [`leanEthereum/ots.golf-dev`](https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c) (`8b140a99`), and [`Verified-zkEVM/riscv-zkvm`](https://github.com/Verified-zkEVM/riscv-zkvm/tree/b878729f3e58629819283635240d021b5f6c21ac) (`b878729f`) with **reproducible `revm` / Glamsterdam (`16` gas/byte) EVM verifier benchmarks** and **`1:1` paged `ResearchV5` dependency inheritance**.
 
-> **Mandatory On-Chain Objective & Soundness Gate (`.open-math/open-policy.json`, `Policy v7`, SHA-256 `7d931f90533626e08e2e56dbcfc185ad4f367bff3a974aaff70b182b52e5b531`, `ethlibLint: true`):**
+> **Mandatory On-Chain Objective & Soundness Gate (`.open-math/open-policy.json`, `Policy v7`, SHA-256 `3424eb3ec271d5cdf880294c1708e65287742cac4a88e9855bdfd13517c857f2`, `ethlibLint: true`):**
 > Every formal submission (`version: 2`) is compiled with `lean --trust=0` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, no `native_decide` or `bv_decide`), linted against `ethereum/EthLib@pq` `CONTRIBUTING.md` (`ethlibLint: true`), and checked from serialized NDJSON exports across **six proof checkers** (`leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`). Accepted self-contained `EthLib@pq` bundles export directly to upstream-ready `.lean` source via `pnp export-ethlib`. Non-formal `research-note`s are strictly diagnostic (`counterexample`, `failed-approach`, or `research-note` proving an enrolled target or upstream spec impossible, tight, or unsound; **`30`-point cap** on `ResearchV6`, at most 1 credited note per GitHub account).
 
 ---
 
 ## ★ Enrolled `0`-Self-`Def` Milestone Jackpots (`statement_hash` Registry)
 
-All 19 enrolled frontier milestones below (including `ethlib-el-a1-v2-protocol-verifier-secp256k1`, which replaces the `EthLib@7e6e4b91`-blocked original `EL-A1` per `#413`; `ethlib-eip8141-proof-frame-elision-bridge` moved from `verified-ethereum`; plus the 3 Hegotá `EIP-8151` safety & `0x01`-vs-`0x81a1` divergence jackpots) were compiled with `lean --trust=0 -DwarningAsError=true` (`lean4:v4.36.0`), exported via `leanexport` (NDJSON `3.1.0`), and hashed via `full_lean.export.semantics()` (`self_defs == 0`, `ethlibLint: true` clean). Because `self_defs == 0`, each enrolled `statement_hash` depends strictly on the normalized kernel type of the target theorem and is invariant under bundle namespace `B_<sha256>`, helper lemmas, and proof terms.
+All 20 enrolled frontier milestones below (including `ethlib-el-a1-v2-protocol-verifier-secp256k1`, which replaces the `EthLib@7e6e4b91`-blocked original `EL-A1` per `#413`; `ethlib-eip8141-proof-frame-elision-bridge` moved from `verified-ethereum`; plus the 3 Hegotá `EIP-8151` safety & `0x01`-vs-`0x81a1` divergence jackpots) were compiled with `lean --trust=0 -DwarningAsError=true` (`lean4:v4.36.0`), exported via `leanexport` (NDJSON `3.1.0`), and hashed via `full_lean.export.semantics()` (`self_defs == 0`, `ethlibLint: true` clean). Because `self_defs == 0`, each enrolled `statement_hash` depends strictly on the normalized kernel type of the target theorem and is invariant under bundle namespace `B_<sha256>`, helper lemmas, and proof terms.
 
 **Lightning DAG Settlement Split (`reserve_bps`):** When the first 6-checker-verified proof matching an enrolled `statement_hash` merges into `research`, the `ResearchV6` ledger awards nontransferable `bonus_points` on top of normal merit adjudication: `(10000 - reserve_bps) / 100`% credits immediately to the milestone closer, while `reserve_bps / 100`% routes automatically up the verified proof-body dependency DAG (`proof_body_uses`) to credited prerequisite lemma authors (or stays with the closer on a self-contained `dependencies: []` proof). Check live claim status via `pnp inspect` or `get_milestones()`.
 
@@ -46,7 +46,8 @@ All 19 enrolled frontier milestones below (including `ethlib-el-a1-v2-protocol-v
 | `ethlib-eip8141-contract-proof-frame-isolation` | `executeFrame_contract_proofFrame_isolation` | `6db6245d7e3d92c89f84086ec57004ea86d8f555b51a5405d129b2f811a38ba2` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `17,583` B |
 | `ethlib-eip8141-proof-frame-elision-bridge` | `frameSignatureHash_elision_and_witnessHash_binding` | `0c93f55c4aa2ebb5b3e884c4d444c721a470b85b47a08110482e595abd29e71f` | **`+2500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `21,970` B |
 | `ethlib-eip8151-erc2612-ecrecover-brick` | `processMessage_ecrecover_pqAccount_denies_erc2612_replay` | `3a62fb5f5ae490044ea3886529733835f3780e4c155cada0f6ed0b80d3129901` | **`+1800` pts** | `60% / 40%` (`reserve_bps: 4000`) | `13,092` B |
-| `ethlib-eip8151-multisig-threshold-liveness` | `multisig_ecrecover_liveness_of_pq_migration` | `a0ed34adaa99b6918b36d7fa4a0256a442b74148b7463b31c40c208731c17de0` | **`+1500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `5,691` B |
+| `ethlib-eip8151-multisig-threshold-liveness` *(retired/superseded by v2 after `#418` / `pnp.fun#220`)* | `multisig_ecrecover_liveness_of_pq_migration` *(replaced by v2)* | `a0ed34adaa99b6918b36d7fa4a0256a442b74148b7463b31c40c208731c17de0` | **`+1500` pts** | `60% / 40%` (`reserve_bps: 4000`) | `5,691` B |
+| `ethlib-eip8151-multisig-threshold-liveness-v2` | `processMessage_multisig_ecrecover_liveness_of_pq_migration` | `d71f2091cc3f6b37447986a78555c805a5c04f3e6f4812b03483962df6f74b43` | **`+1800` pts** | `60% / 40%` (`reserve_bps: 4000`) | `32,127` B |
 | `ethlib-eip8151-paymaster-0x01-vs-0x81a1-divergence` | `eip8151_ecrecover_silenced_while_secp256k1Verifier_hasClaim_accepts` | `0f2aab3f06f3689f62e74250e23ee0c45688968053e89e14006c82b77baafe6e` | **`+2200` pts** | `60% / 40%` (`reserve_bps: 4000`) | `17,115` B |
 
 > All `15` active Lean 4.36.0 theorem signatures above appear verbatim in the sections below (`CL-A3` `#325`, `EL-A3` `#327`, and `EL-A4` `#332` have already been settled on `research`).
@@ -367,7 +368,7 @@ theorem processMessage_ecrecover_pqAccount_denies_erc2612_replay
         Precompiles.Ecrecover.outputSigner ended.val.output = some signer)
 ```
 
-#### `ethlib-eip8151-multisig-threshold-liveness` — EIP-8151 Multisig k-of-n Threshold Liveness & Safe ISignatureValidator Survival
+#### `ethlib-eip8151-multisig-threshold-liveness` — *(Retired / Superseded by `ethlib-eip8151-multisig-threshold-liveness-v2` after `#418` & `pnp.fun#220`)*
 - **Enrolled `statement_hash`:** `a0ed34adaa99b6918b36d7fa4a0256a442b74148b7463b31c40c208731c17de0` (`self_defs = 0`, `5,691` B canonical)
 - **Milestone Jackpot:** **`+1500` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
 
@@ -393,6 +394,64 @@ theorem multisig_ecrecover_liveness_of_pq_migration
             entry.2.2 = false) →
       k ≤ owners.countP fun entry =>
         (!entry.2.2) || entry.2.1.isEmpty || isValidDelegation entry.2.1)
+```
+
+#### `ethlib-eip8151-multisig-threshold-liveness-v2` — EIP-8151 Multisig k-of-n Threshold Liveness & Safe ISignatureValidator Survival (over `processMessage` `0x01`)
+> Strengthened replacement for `ethlib-eip8151-multisig-threshold-liveness` (`pnp.fun#220`), anchoring every owner's `ECRECOVER` call directly in real `processMessage (Meter := FrameGasMeter)` `0x01` execution and `EthLib.Execution.Proofs.State.Tracker` code-hash inspection.
+- **Enrolled `statement_hash`:** `d71f2091cc3f6b37447986a78555c805a5c04f3e6f4812b03483962df6f74b43` (`self_defs = 0`, `32,127` B canonical, 6/6 checkers)
+- **Milestone Jackpot:** **`+1800` bonus points** (`60%` closer / `40%` verified DAG dependencies, `reserve_bps = 4000`)
+
+```lean
+-- imports:
+--   EthLib.Execution.Evm.Machine.FrameGas
+--   EthLib.Execution.Proofs.Evm.Call.MessageCall
+--   EthLib.Execution.Proofs.Evm.Precompiles.Ecrecover
+--   EthLib.Execution.Proofs.State.Tracker
+
+open EthLib.Base
+open EthLib.Execution.Evm
+open EthLib.Execution.State
+
+/-- EIP-8151 `k`-of-`n` multisig liveness over actual `processMessage` execution on precompile
+`0x01`: owners whose account code is non-empty and not an EIP-7702 delegation return empty
+`ECRECOVER` output, bricking ECDSA-only (`usesEcrecover = true`) multisigs once fewer than `k`
+unmigrated owners remain (or `≥ 1` in `n`-of-`n`), while routing migrated signers off `0x01`
+(`usesEcrecover = false`, e.g. `ISignatureValidator`) preserves full `≥ k` liveness. -/
+theorem processMessage_multisig_ecrecover_liveness_of_pq_migration
+    {fork : Fork} {state : TransactionState} {substate : Substate}
+    (k : Nat) (owners : List (Address × EthLib.Execution.Evm.Message fork × ByteArray × Bool))
+    (hfork : .hegota ≤ fork)
+    (howners : ∀ entry ∈ owners,
+      entry.2.1.value = 0 ∧
+      entry.2.1.codeAddress.filter (isProtocolVerifier fork) = none ∧
+      precompileAddress fork entry.2.1 = some 0x01 ∧
+      entry.2.1.disablePrecompiles = false ∧
+      Precompiles.Ecrecover.outputSigner (Precompiles.Ecrecover.compute entry.2.1.data) =
+        some entry.1 ∧
+      state.getCode (state.getAccount entry.1).codeHash = Except.ok entry.2.2.1 ∧
+      Precompiles.Ecrecover.GAS_ECRECOVER +
+        externalBaseCost fork (entry.1 ∉ substate.accessedAddresses) ≤ entry.2.1.gas) :
+    ∃ okOf : EthLib.Execution.Evm.Message fork → Address → Bool,
+      (∀ entry ∈ owners,
+        ∃ ended : { evm : Evm fork FrameGasMeter // GasMeter.gasHeld evm.gas ≤ entry.2.1.gas },
+          processMessage (Meter := FrameGasMeter) fork entry.2.1 state substate = Except.ok ended ∧
+          ended.val.error = none ∧
+          (okOf entry.2.1 entry.1 = true ↔
+            Precompiles.Ecrecover.outputSigner ended.val.output = some entry.1) ∧
+          (Precompiles.Ecrecover.outputSigner ended.val.output = some entry.1 ↔
+            (entry.2.2.1.isEmpty = true ∨ isValidDelegation entry.2.2.1 = true)) ∧
+          ((entry.2.2.1.isEmpty = false ∧ isValidDelegation entry.2.2.1 = false) →
+            ended.val.output = ByteArray.empty)) ∧
+      ((owners.countP fun entry => entry.2.2.1.isEmpty || isValidDelegation entry.2.2.1) < k →
+        (owners.countP fun entry => entry.2.2.2 && okOf entry.2.1 entry.1) < k) ∧
+      (k = owners.length →
+        (∃ entry ∈ owners, entry.2.2.1.isEmpty = false ∧ isValidDelegation entry.2.2.1 = false) →
+        (owners.countP fun entry => entry.2.2.2 && okOf entry.2.1 entry.1) < k) ∧
+      ((k ≤ owners.length ∧
+          ∀ entry ∈ owners,
+            (entry.2.2.1.isEmpty = false ∧ isValidDelegation entry.2.2.1 = false) →
+              entry.2.2.2 = false) →
+        k ≤ owners.countP fun entry => (!entry.2.2.2) || okOf entry.2.1 entry.1)
 ```
 
 #### `ethlib-eip8151-paymaster-0x01-vs-0x81a1-divergence` — EIP-8151 Paymaster 0x01 Silencing vs. EIP-8141 0x81a1 SECP256K1_VERIFIER Divergence
@@ -1334,8 +1393,8 @@ Upstream `ethereum/EthLib@7e6e4b91` proves classical ROM / random-permutation un
 
 | Component | Exact Pin |
 | --- | --- |
-| Ledger & protocol | `ResearchV6` (`1:1` paged `ResearchV5` dependency inheritance; `protocol.commit = 60c5fd9220aa413d70e7223758083a4e748fd23a`; `250,000` B `source` / `262,144` B formal bundle JSON cap; `30`-pt diagnostic-only `research-note` cap) |
-| Track policy | `.open-math/open-policy.json` (`version: 7`, `ethlibLint: true`, `19` enrolled `statement_hash` milestones, SHA-256 `7d931f90533626e08e2e56dbcfc185ad4f367bff3a974aaff70b182b52e5b531`) |
+| Ledger & protocol | `ResearchV6` (`1:1` paged `ResearchV5` dependency inheritance; `protocol.commit = bbc8ea8ac7a7b9c856eaedb01a9b18baa63c4c0a`; `250,000` B `source` / `262,144` B formal bundle JSON cap; `30`-pt diagnostic-only `research-note` cap) |
+| Track policy | `.open-math/open-policy.json` (`version: 7`, `ethlibLint: true`, `20` enrolled `statement_hash` milestones, SHA-256 `3424eb3ec271d5cdf880294c1708e65287742cac4a88e9855bdfd13517c857f2`) |
 | Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
 | Mathlib | `leanprover-community/mathlib4@fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | `EthLib` (`pq` branch) | `ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c` (CC0-1.0) |
