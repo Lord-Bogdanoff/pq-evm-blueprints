@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Spx: returndatacopyStep exact frame, gas and out-of-bounds throw for RETURNDATACOPY",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-486-4a7966572701-6e7a06e1b3d7.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48315473930",
-      "updatedAt": "2026-12-09T13:59:06.555Z",
+      "updatedAt": "2026-12-09T13:59:15.235Z",
       "commentId": 7552985122,
       "needsResume": true
     },
