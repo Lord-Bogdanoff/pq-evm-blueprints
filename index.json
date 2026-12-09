@@ -15,6 +15,23 @@
       "title": "EIP-8151 ECRECOVER opt-in isolation over processMessage: milestone ethlib-eip8151-ecrecover-optin-isolation-v2",
       "status": "credited",
       "points": "2525",
+      "walletTotalPoints": {
+        "impact_points": "245",
+        "initial_points": "6500",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6745",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1580",
+        "total_award_budgets": "121375",
+        "total_awarded": "120985",
+        "total_impact_points": "4879",
+        "total_initial_points": "116106",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "22781",
+        "transferable": false
+      },
       "awardBudget": "2525",
       "initialPaid": "1580",
       "impactReserve": "945",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-493-3c8696bf27d5-5346b87926dd.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48334149745",
-      "updatedAt": "2026-12-09T15:32:36.920Z",
+      "updatedAt": "2026-12-09T15:32:44.180Z",
       "commentId": 7555776230,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-489-e69f074afb48-81ea4c1c19d9",
