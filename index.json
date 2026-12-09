@@ -20,13 +20,30 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-485-00b4415416b0-a2e43b88c696",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-198-5c038792450e-5d826af51e0a",
+            "points": "15",
+            "reason_excerpt": "Useful but replaceable formal infrastructure is substantively reused. The eligible excerpt establishes word-memory size, aligned reads, single-word writes and zero-word extension. In the downstream proof, mb_size supplies memory lengths, ext_mb converts expanded byte memory into an appended zero-word list, and fl_app/fl_take/fl_drop support the arbitrary-length write proof. These uses support the exact copy frames and gas accounting, rather than merely importing or citing the earlier record. They merit infrastructure impact, not discovery credit or a higher band.",
+            "reason_hash": "7954fdae13048fafaf831247ad87180e437005ca1c2810b8c34063ad3e828300"
+          }
+        ],
+        "reason": "Award one band, paying 15 points from the existing 45-point reserve; return the remaining 30 points to the downstream contributor, leaving the upfront payout unchanged. The explicit projection (And.intro memEffects @copyEffects0).2 is artificial dependency retention and receives no weight. Separate mathematical reuse of the earlier memory infrastructure nevertheless supports the award. The downstream bulk-write and source-window obligations are distinct from the earlier single-word operations, so this is not merely duplicated credit or artificial splitting. No circular attribution is evidenced"
+      },
       "dependencies": [
         "pr-198-5c038792450e-5d826af51e0a"
       ],
       "report": "reports/pr-485-00b4415416b0-a2e43b88c696.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48306368763",
-      "updatedAt": "2026-12-09T13:12:48.503Z",
+      "updatedAt": "2026-12-09T13:12:58.147Z",
       "commentId": 7551640480,
       "needsResume": true
     },
