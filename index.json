@@ -15,6 +15,23 @@
       "title": "EIP-7906 TransactionDiff & TXTRACE: complete 5-table rollback/BAL isolation, refund invariance, strict no-op suppression, and opcode boundary soundness",
       "status": "credited",
       "points": "225",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "225",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "225",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "45",
+        "total_award_budgets": "122225",
+        "total_awarded": "121835",
+        "total_impact_points": "4879",
+        "total_initial_points": "116956",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "22951",
+        "transferable": false
+      },
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-504-2a69cb376540-80408f52d0df.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48361348729",
-      "updatedAt": "2026-12-09T17:56:10.024Z",
+      "updatedAt": "2026-12-09T17:56:16.894Z",
       "commentId": 7559859594,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-501-dcc914ee050c-fb13fbdbd40c",
