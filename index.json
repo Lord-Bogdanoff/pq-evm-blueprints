@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "W3C.Eip8288BatchQromComposition: the multi-key QROM hybrid bound - B keys certify min_i lambda_i - log2 B bits, so the pinned SPHINCS- set admits one signer",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-112-f831e19b36f7-7a20668f56c1"
+      ],
       "report": "reports/pr-468-546487a81444-271c6211c84e.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48266918665",
-      "updatedAt": "2026-12-09T09:13:24.069Z",
+      "updatedAt": "2026-12-09T09:13:29.255Z",
       "commentId": 7545925085,
       "needsResume": true
     },
