@@ -15,6 +15,23 @@
       "title": "After the PQ fork, a lone validator's double vote under two verifying leanXMSS aggregate proofs is slashed; so is a leanXMSS double proposal (EthLib@7e6e4b91)",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "230",
+        "initial_points": "3650",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3880",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "570",
+        "total_award_budgets": "117475",
+        "total_awarded": "117085",
+        "total_impact_points": "4864",
+        "total_initial_points": "112221",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21576",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-476-8dda0ce4d269-e620720333cb.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48281451656",
-      "updatedAt": "2026-12-09T11:24:18.172Z",
+      "updatedAt": "2026-12-09T11:24:25.609Z",
       "commentId": 7548974465,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-475-86190db2de84-455969a820bc",
