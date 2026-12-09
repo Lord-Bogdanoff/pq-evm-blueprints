@@ -15,6 +15,23 @@
       "title": "EIP-8483 payload provenance: the PQ registration fold installs only request data, and only at the validators and builders its requests name",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "600",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "600",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "120",
+        "total_award_budgets": "118075",
+        "total_awarded": "117685",
+        "total_impact_points": "4864",
+        "total_initial_points": "112821",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21696",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-484-e6f7df707f3d-5715de087938.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48300360118",
-      "updatedAt": "2026-12-09T12:33:57.514Z",
+      "updatedAt": "2026-12-09T12:34:03.583Z",
       "commentId": 7550761238,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-481-a800535937b7-d5ab02de4e08",
