@@ -15,6 +15,23 @@
       "title": "EIP-8141 introspection over EthLib@7e6e4b91: proof-data secrecy, FRAMEPARAM liveness, the complete HASCLAIM set, and the TXPARAM values",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "450",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "450",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "90",
+        "total_award_budgets": "116875",
+        "total_awarded": "116485",
+        "total_impact_points": "4864",
+        "total_initial_points": "111621",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21456",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-467-55506f438203-895ebdad30c1.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48278235625",
-      "updatedAt": "2026-12-09T10:37:35.492Z",
+      "updatedAt": "2026-12-09T10:37:44.526Z",
       "commentId": 7547779987,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-469-3a568e91bf73-25c9ba74015d",
