@@ -20,14 +20,38 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-471-d588b1c9b047-69692c411f98",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-380-c88d3d0344c1-2203bd43021e",
+            "points": "31",
+            "reason_excerpt": "The downstream proof directly uses parent-payload preservation of the committee form to obtain unchanged recent-epoch active indices for its STARK-statement comparison, despite validator-record changes. This is useful, replaceable preservation infrastructure. Credit is limited to this direct role; its reuse through the attestation dependency is not counted again.",
+            "reason_hash": "4f2db9f5b6534b8e5b470d5b0a12b5fc8f8dc0c431f58756efb74d0e13522244"
+          },
+          {
+            "band": 2,
+            "id": "pr-460-834377a76c61-06e8f18d832b",
+            "points": "62",
+            "reason_excerpt": "The downstream proof applies the end-to-end attestation result to its constructed post-RANDAO state, obtaining successful attestation processing and timely target flags. It also uses the budget-carry result and fold invariant. Carrying budget conditions across execution requests supplies a substantive component beyond routine infrastructure, while the downstream result separately establishes the remaining block steps.",
+            "reason_hash": "bf140fb5a4e9e2e64240307716bb6a0ab2c38ef52f7be024687b166bc3dec960"
+          }
+        ],
+        "reason": "The evidence supports distinct direct mathematical uses, not merely citations or imports. The records form a staged development, but committee preservation has a separate downstream STARK role, while the later dependency adds budget transport and attestation validity; these roles justify limited separate credit without duplicating their shared preservation work. No circular attribution is evidenced. Three bands allocate 93 points from the existing 95-point reserve; the remaining 2 points return to the downstream contributor. The upfront payout and fixed total budget remain unchanged, with no r"
+      },
       "dependencies": [
         "pr-380-c88d3d0344c1-2203bd43021e",
         "pr-460-834377a76c61-06e8f18d832b"
       ],
       "report": "reports/pr-471-d588b1c9b047-69692c411f98.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48270071009",
-      "updatedAt": "2026-12-09T10:06:10.780Z",
+      "updatedAt": "2026-12-09T10:06:17.947Z",
       "commentId": 7546908294,
       "needsResume": true
     },
