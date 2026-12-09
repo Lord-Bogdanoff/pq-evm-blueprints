@@ -15,13 +15,30 @@
       "title": "Formal: Branchless xor-16 EVM scratch placement for wallet.yul Merkle tree hashing",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "20",
+        "initial_points": "1875",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "300",
+        "points": "1895",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "235",
+        "total_award_budgets": "116250",
+        "total_awarded": "115860",
+        "total_impact_points": "4771",
+        "total_initial_points": "111089",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21424",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-407-ac93c4bb12fd-914261561c16.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48270071009",
-      "updatedAt": "2026-12-09T09:53:42.260Z",
+      "updatedAt": "2026-12-09T09:53:49.094Z",
       "commentId": 7544948601,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-470-3c2d95dbf8a0-2eb39cddb94a",
