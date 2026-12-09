@@ -15,6 +15,23 @@
       "title": "Prove EIP-7906 event index stability across rollback and replay",
       "status": "credited",
       "points": "325",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3825",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "300",
+        "points": "3825",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1205",
+        "total_award_budgets": "121700",
+        "total_awarded": "121310",
+        "total_impact_points": "4879",
+        "total_initial_points": "116431",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "22846",
+        "transferable": false
+      },
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-497-4761422b92cd-7b24c50709d5.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48343830902",
-      "updatedAt": "2026-12-09T16:19:10.709Z",
+      "updatedAt": "2026-12-09T16:19:16.743Z",
       "commentId": 7557287876,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-490-e4ef275eba5b-be75478b7aa9",
