@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Spx: word-aligned copyToMemory for CALLDATACOPY and CODECOPY, exact frame and gas",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-198-5c038792450e-5d826af51e0a"
+      ],
       "report": "reports/pr-485-00b4415416b0-a2e43b88c696.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48306368763",
-      "updatedAt": "2026-12-09T13:03:31.091Z",
+      "updatedAt": "2026-12-09T13:03:37.892Z",
       "commentId": 7551640480,
       "needsResume": true
     },
