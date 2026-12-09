@@ -20,14 +20,38 @@
       "impactReserve": "180",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-487-0e6480bdcdbf-651d457340f5",
+        "status": "provisional",
+        "budget": 180,
+        "band_points": 60,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-369-4a819e171d40-44d5cd1ab033",
+            "points": "60",
+            "reason_excerpt": "Verified proof-body reuse supplies the delay-free pending-consolidation invariant and same-epoch QueueFrom preservation used in the run induction. Removing the upstream delay-comparison assumption provides meaningful support for the downstream theorem under its stated hypotheses. One band recognizes this narrower supporting role within the joint three-band allocation, without separately rewarding overlapping consolidation bookkeeping.",
+            "reason_hash": "c9c493551bd8955262b52192364b946eac541a94c026e0b08772e97dd4117a34"
+          },
+          {
+            "band": 2,
+            "id": "pr-377-4c43be7e5da1-2e93646b145a",
+            "points": "120",
+            "reason_excerpt": "Verified proof-body reuse supplies the PQ pending-deposit credit map and churn bound, the invariant-free epoch-crossing decomposition, and the per-validator upward-band bound assembled into the aggregate effective-rise theorem. These are substantive mathematical inputs, not imports or citations. Upstream deposit bounds exclude PQ and its rise decomposition carries an unsuitable invariant, so replacement would require meaningful proof work. This broader demonstrated contribution supports two bands, but not unusually strong band3 impact.",
+            "reason_hash": "cde8b6be9006eb667ed1f4ed87beb8247c66b51ae8ec5cdf674b0e3b27b1a0af"
+          }
+        ],
+        "reason": "The bounded dependency excerpts, together with the settled downstream statement and verified uses, establish distinct consolidation/queue and deposit/epoch-crossing contributions. Their interfaces have mathematical content beyond an artificial division of the final statement; neither is shown to depend circularly on the downstream result. The allocation credits those complementary roles once, not the downstream assembly again. Three bands transfer 180 points from the existing reserve, leaving zero unallocated; the 720-point upfront payout and fixed 900-point total remain unchanged. No recursiv"
+      },
       "dependencies": [
         "pr-369-4a819e171d40-44d5cd1ab033",
         "pr-377-4c43be7e5da1-2e93646b145a"
       ],
       "report": "reports/pr-487-0e6480bdcdbf-651d457340f5.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48423149979",
-      "updatedAt": "2026-12-09T23:09:01.881Z",
+      "updatedAt": "2026-12-09T23:09:08.629Z",
       "commentId": 7568315147,
       "needsResume": true
     },
