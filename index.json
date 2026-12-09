@@ -15,13 +15,30 @@
       "title": "Dedup-invariance of the EIP-8288 get_deps_hash input over the leanVM bridge",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "900",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "900",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "180",
+        "total_award_budgets": "122875",
+        "total_awarded": "122485",
+        "total_impact_points": "4879",
+        "total_initial_points": "117606",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "23081",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-508-f86e6dacfdf2-5116a3820554.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48379867997",
-      "updatedAt": "2026-12-09T19:12:10.320Z",
+      "updatedAt": "2026-12-09T19:12:18.668Z",
       "commentId": 7562325356,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-503-c826a58cf854-7075c3db9d99",
