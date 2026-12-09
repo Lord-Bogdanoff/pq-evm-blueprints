@@ -20,13 +20,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-460-834377a76c61-06e8f18d832b",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-380-c88d3d0344c1-2203bd43021e",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof destructures the earlier selected result and uses its committee-form implication, preservation under a parent payload with requests, and equality of honest attestations. These supply the transfer mechanism composed with the new budget carry and PQ validity proof; replacing them would require reproving the specialized preservation and attestation-transfer results, not merely substituting a generic library lemma. The bounded dependency excerpt corroborates its distinct earlier scope and explicitly excludes validity, supporting",
+            "reason_hash": "4ea5e8924d5a2bd322b73cc1e35b384f7909c24eebf728c1d05e51771a5b490f"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points from the existing 95-point reserve; return the remaining 33 points to the downstream contributor without changing the upfront payout. The evidence supports a genuine mathematical dependency, not citation-only use or circular attribution. Although the records address successive obligations of the same specification, the downstream result adds the previously missing budget carry and validity argument, so the reuse is not shown to be an artificial split. The demonstrated impact supports band2, but does not establish the unusually strong impact required for band"
+      },
       "dependencies": [
         "pr-380-c88d3d0344c1-2203bd43021e"
       ],
       "report": "reports/pr-460-834377a76c61-06e8f18d832b.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48245421113",
-      "updatedAt": "2026-12-09T07:02:27.404Z",
+      "updatedAt": "2026-12-09T07:02:37.564Z",
       "commentId": 7541877753,
       "needsResume": true
     },
