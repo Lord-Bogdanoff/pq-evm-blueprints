@@ -200,6 +200,13 @@
       "statement_hash": "d71f2091cc3f6b37447986a78555c805a5c04f3e6f4812b03483962df6f74b43",
       "bonus_points": 1800,
       "reserve_bps": 4000
+    },
+    {
+      "id": "ethlib-eip8151-ecrecover-optin-isolation-v2",
+      "title": "Hegota EIP-8151 ECRECOVER Opt-In Isolation (v2): Recovery Calldata Completeness, Unmigrated EOA / EIP-7702 Continuity & PQ Silencing",
+      "statement_hash": "408220d3393964c835fe885053d0c949e1844ce270310a0dbb3e25733744fbeb",
+      "bonus_points": 2200,
+      "reserve_bps": 4000
     }
   ]
 }
