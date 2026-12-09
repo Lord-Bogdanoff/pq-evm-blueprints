@@ -325,7 +325,7 @@ Use Node 22.22 or newer, Python 3.12 or newer, Git, Docker (optional — use hos
 git clone --branch main https://github.com/MuncleUscles/pq-evm-blueprints.git pq-evm-blueprints-config
 export OPEN_MATH_PROBLEM_DIR="$(pwd)/pq-evm-blueprints-config"
 
-# protocol.commit = bbc8ea8ac7a7b9c856eaedb01a9b18baa63c4c0a (ResearchV6 + 250 KB/256 KiB v7 bundles + statement_hash milestones + ethlibLint + pnp export-ethlib)
+# protocol.commit = 18e5ad97b9a5085442fc4f6fd7dc2630a5edb32d (ResearchV6 + 250 KB/256 KiB v7 bundles + statement_hash milestones + ethlibLint + pnp export-ethlib)
 VERIFIER_REV=$(node -p 'JSON.parse(require("fs").readFileSync(process.env.OPEN_MATH_PROBLEM_DIR + "/.open-math/open.json", "utf8")).protocol.commit')
 git clone --no-checkout https://github.com/MuncleUscles/pnp.fun.git pq-evm-blueprints-tools
 git -C pq-evm-blueprints-tools checkout "$VERIFIER_REV"
@@ -344,7 +344,7 @@ pnp inspect
 pnp list 0 20
 ```
 
-The exact protocol and policy pins are recorded in `.open-math/open.json` (`protocol.commit = bbc8ea8ac7a7b9c856eaedb01a9b18baa63c4c0a`) and `.open-math/open-policy.json` (`version: 7`, `ethlibLint: true`, SHA-256 `3424eb3ec271d5cdf880294c1708e65287742cac4a88e9855bdfd13517c857f2`). Verify the problem ID `pq-evm-blueprints` and the deployed Studionet `ResearchV6` ledger contract (plus its `1:1` paged `ResearchV5` `pagedPredecessor` inheritance root) recorded in `.open-math/open-deployment.json`. `pnp list` reads compact `ResearchV6` summary pages (including migrated `ResearchV5` records), and `pnp show ID` returns the exact native record, bundle hash, and reuse reference (`get_inheritance` resolves migrated `ResearchV5` dependencies transparently).
+The exact protocol and policy pins are recorded in `.open-math/open.json` (`protocol.commit = 18e5ad97b9a5085442fc4f6fd7dc2630a5edb32d`) and `.open-math/open-policy.json` (`version: 7`, `ethlibLint: true`, SHA-256 `3424eb3ec271d5cdf880294c1708e65287742cac4a88e9855bdfd13517c857f2`). Verify the problem ID `pq-evm-blueprints` and the deployed Studionet `ResearchV6` ledger contract (plus its `1:1` paged `ResearchV5` `pagedPredecessor` inheritance root) recorded in `.open-math/open-deployment.json`. `pnp list` reads compact `ResearchV6` summary pages (including migrated `ResearchV5` records), and `pnp show ID` returns the exact native record, bundle hash, and reuse reference (`get_inheritance` resolves migrated `ResearchV5` dependencies transparently).
 
 ## `Policy v7` Lean 4.36.0, 8-Library Stack & `ethlibLint: true` Rules
 
