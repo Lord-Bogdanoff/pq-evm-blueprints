@@ -15,6 +15,23 @@
       "title": "Across the PQ upgrade a validator activates no later than it exits, or has exited and is never active; the upgrade reaches that case (EthLib@7e6e4b91)",
       "status": "credited",
       "points": "325",
+      "walletTotalPoints": {
+        "impact_points": "245",
+        "initial_points": "8650",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "8895",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "2010",
+        "total_award_budgets": "125250",
+        "total_awarded": "124860",
+        "total_impact_points": "4879",
+        "total_initial_points": "119981",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "23556",
+        "transferable": false
+      },
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-507-d7b9bcd10282-5bac0801f85b.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48410960199",
-      "updatedAt": "2026-12-09T21:53:17.478Z",
+      "updatedAt": "2026-12-09T21:53:23.960Z",
       "commentId": 7566588986,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-506-d4b725c67e69-5b5f9df5dd2d",
