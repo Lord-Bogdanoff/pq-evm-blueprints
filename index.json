@@ -15,6 +15,23 @@
       "title": "From PQ, the EIP-8530 RANDAO reveal binds the proposer: two accepted reveals carry one secret, or name a Keccak-256 collision (EthLib@7e6e4b91)",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "245",
+        "initial_points": "6650",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6895",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1610",
+        "total_award_budgets": "123025",
+        "total_awarded": "122635",
+        "total_impact_points": "4879",
+        "total_initial_points": "117756",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "23111",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-490-e4ef275eba5b-be75478b7aa9.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48379867997",
-      "updatedAt": "2026-12-09T19:20:28.479Z",
+      "updatedAt": "2026-12-09T19:20:35.032Z",
       "commentId": 7556772549,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-508-f86e6dacfdf2-5116a3820554",
