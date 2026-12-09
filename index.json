@@ -15,6 +15,23 @@
       "title": "Prove the EIP-8141 refund saturation threshold and exact payer gain",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3975",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "300",
+        "points": "3975",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1235",
+        "total_award_budgets": "121850",
+        "total_awarded": "121460",
+        "total_impact_points": "4879",
+        "total_initial_points": "116581",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "22876",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-498-60eecb8e2526-9c8416f6bce6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48351324850",
-      "updatedAt": "2026-12-09T16:52:42.055Z",
+      "updatedAt": "2026-12-09T16:52:52.590Z",
       "commentId": 7558465960,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-497-4761422b92cd-7b24c50709d5",
