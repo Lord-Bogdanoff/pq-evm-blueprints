@@ -23,13 +23,13 @@
         "points": "2160",
         "problem": "pq-evm-blueprints",
         "returned_points": "240",
-        "total_award_budgets": "126375",
-        "total_awarded": "125805",
-        "total_impact_points": "4879",
-        "total_initial_points": "120926",
+        "total_award_budgets": "127025",
+        "total_awarded": "126635",
+        "total_impact_points": "5059",
+        "total_initial_points": "121576",
         "total_note_points": "12000",
-        "total_reserved_points": "570",
-        "total_returned_points": "23601",
+        "total_reserved_points": "390",
+        "total_returned_points": "23731",
         "transferable": false
       },
       "awardBudget": "900",
@@ -68,9 +68,9 @@
       ],
       "report": "reports/pr-487-0e6480bdcdbf-651d457340f5.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48423149979",
-      "updatedAt": "2026-12-09T23:19:22.669Z",
+      "updatedAt": "2026-12-09T23:19:29.604Z",
       "commentId": 7568315147,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-500-5466dba862fa-d2e3d2c18a77",
