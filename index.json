@@ -15,6 +15,23 @@
       "title": "EIP-8141: exact rollback, skipped receipts, and resumption after a failed atomic batch",
       "status": "credited",
       "points": "225",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3500",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "300",
+        "points": "3500",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1140",
+        "total_award_budgets": "117925",
+        "total_awarded": "117535",
+        "total_impact_points": "4864",
+        "total_initial_points": "112671",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21666",
+        "transferable": false
+      },
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-478-5d8f69db17b9-eca640a572b1.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48295069856",
-      "updatedAt": "2026-12-09T12:05:24.578Z",
+      "updatedAt": "2026-12-09T12:05:30.347Z",
       "commentId": 7549983526,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-477-6d2fb54ef071-57a9f434c28d",
