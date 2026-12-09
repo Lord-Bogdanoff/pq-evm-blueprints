@@ -15,6 +15,23 @@
       "title": "The upgrade to PQ keeps every builder's debt and reserve covered; an exiting builder owes nothing unless the upgrade made it withdrawable (EthLib@7e6e4b91)",
       "status": "credited",
       "points": "1200",
+      "walletTotalPoints": {
+        "impact_points": "245",
+        "initial_points": "8325",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "8570",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1945",
+        "total_award_budgets": "124925",
+        "total_awarded": "124535",
+        "total_impact_points": "4879",
+        "total_initial_points": "119656",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "23491",
+        "transferable": false
+      },
       "awardBudget": "1200",
       "initialPaid": "960",
       "impactReserve": "240",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-506-d4b725c67e69-5b5f9df5dd2d.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48402848585",
-      "updatedAt": "2026-12-09T21:09:18.291Z",
+      "updatedAt": "2026-12-09T21:09:26.110Z",
       "commentId": 7565504443,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-494-bafe42642371-27a2124551b3",
