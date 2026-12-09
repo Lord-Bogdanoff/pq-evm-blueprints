@@ -13,15 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Across the PQ upgrade, pending deposits rely on EIP-8483 proof of possession alone: a registration of their derived key voids them (EthLib@7e6e4b91)",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-516-58563ec8f033-a95f6db1cad6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48422151842",
-      "updatedAt": "2026-12-09T22:47:05.254Z",
+      "updatedAt": "2026-12-09T22:47:09.367Z",
       "commentId": 7568174877,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-518-a99f96c72d4a-da35457e01b9",
