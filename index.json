@@ -13,13 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "EthLib#2060/#5566: Post-PQ Fast-Confirmation Quorum Drift Bound (quorumDriftWithin_pq)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-369-4a819e171d40-44d5cd1ab033",
+        "pr-377-4c43be7e5da1-2e93646b145a"
+      ],
       "report": "reports/pr-389-4f12bc51ba03-a60dc6d615e5.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48227128704",
-      "updatedAt": "2026-12-09T04:33:32.465Z",
+      "updatedAt": "2026-12-09T04:33:38.405Z",
       "commentId": 7540180309,
       "needsResume": true
     },
