@@ -20,14 +20,38 @@
       "impactReserve": "975",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-389-4f12bc51ba03-a60dc6d615e5",
+        "status": "provisional",
+        "budget": 975,
+        "band_points": 325,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-369-4a819e171d40-44d5cd1ab033",
+            "points": "650",
+            "reason_excerpt": "Substantive structural reuse beyond routine infrastructure. The bounded record excerpt establishes a Genesis-to-run pending-consolidation invariant without the additional withdrawability-delay ordering assumption. The downstream proof invokes its first clause on hP to obtain sP, then uses sP both to prevent consolidation losses for active voters and to bound due consolidation sources in the upward-rise calculation. These are distinct uses of one invariant, not separately rewarded fragments. Replacing this dependency would require reconstructing the delay-free queue argument, not merely substit",
+            "reason_hash": "d04d189283ef4676927a5872508e457a926c670392a1fe832673e46c42746efd"
+          },
+          {
+            "band": 1,
+            "id": "pr-377-4c43be7e5da1-2e93646b145a",
+            "points": "325",
+            "reason_excerpt": "Concrete quantitative reuse merits a positive award. The bounded record excerpt supplies a pending-deposit credit map supported on at most MAX_PENDING_DEPOSITS_PER_EPOCH indices. The downstream invocation on dO produces pd, pK and associated bounds; pC bounds recipient count, pB' bounds balance increases, and pS controls aggregate deposit credit in the quorum-reserve calculation. Only this first-clause interface is demonstrated as reused; the bundled rise decomposition is not separately credited. This lower allocation reflects prioritization within the shared three-band ceiling, not a finding ",
+            "reason_hash": "3a9e28827147a52c2b4391e1a2b7810a0754f300eb7145d9ee1002ace2a7aca9"
+          }
+        ],
+        "reason": "The two dependencies supply different mathematical obligations: consolidation-queue safety and pending-deposit credit control. Their demonstrated uses are neither duplicates nor circular attribution, and the downstream proof adds substantial machinery of its own. Shared milestone targeting alone does not establish artificial splitting. The consolidation invariant receives priority because its assumption removal supports both downward and upward bounds. No unusually strong impact warranting band3 is demonstrated. Three bands allocate 975 points from the existing reserve, with no new issuance, r"
+      },
       "dependencies": [
         "pr-369-4a819e171d40-44d5cd1ab033",
         "pr-377-4c43be7e5da1-2e93646b145a"
       ],
       "report": "reports/pr-389-4f12bc51ba03-a60dc6d615e5.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48227128704",
-      "updatedAt": "2026-12-09T04:42:19.035Z",
+      "updatedAt": "2026-12-09T04:42:26.181Z",
       "commentId": 7540180309,
       "needsResume": true
     },
