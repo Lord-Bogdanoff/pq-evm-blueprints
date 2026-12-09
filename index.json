@@ -20,7 +20,31 @@
       "impactReserve": "65",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-514-2e5a802acea0-0d31e6951918",
+        "status": "provisional",
+        "budget": 65,
+        "band_points": 21,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-433-41f06cd96858-f5f882d64218",
+            "points": "42",
+            "reason_excerpt": "Substantive reuse of the specific verifier artifact, not merely a citation or an arbitrary example. The eligible excerpt identifies the 4,234-byte runtime, G = 169,661, and its honest-meter correctness theorem. The downstream proof instantiates that theorem for Part 1 and uses the same record's runtime and trace theorem for Part 2, establishing error-free termination on every correctly sized payload regardless of signature validity. Replacing this artifact would require another concrete runtime and corresponding execution proofs. Credit is for enabling the demonstrated safety result, not for d",
+            "reason_hash": "23d16fd029b33467dc2707b9488cb86132218e3620e1086e01b13e9065e7b3a9"
+          },
+          {
+            "band": 1,
+            "id": "pr-411-918ef1f87960-aa09de6d7b58",
+            "points": "21",
+            "reason_excerpt": "Useful formal semantic infrastructure applied directly in both downstream parts. The eligible excerpt identifies the repaired contract proof-frame theorem with the essential hypothesis env.tx.frames[index]? = some frame. The downstream proof supplies that hypothesis and uses the theorem's success-if-and-only-if-no-call-error conclusion to connect runtime termination to frame acceptance. This is meaningful reuse, but the underlying acceptance convention is existing protocol semantics; the evidence supports modest infrastructure impact rather than discovery credit.",
+            "reason_hash": "a10f3eac4d529a24f1a0d4661a4b0a31d5d871e8b944e5805ca31d63dfd242d3"
+          }
+        ],
+        "reason": "Allocate three bands total: 63 points from the existing 65-point reserve, returning 2 points to the downstream contributor and leaving the 260-point upfront payout unchanged. The runtime supplies the concrete behavior under investigation, while the repaired frame theorem supplies the acceptance bridge. The honest-meter lift also has verified substantive use, transporting the Fusaka trace to FrameGasMeter, but receives no additional allocation under the global ceiling; it is a more general transport layer than the two prioritized artifacts. The KECCAK256 executor supplies a required lead instan"
+      },
       "dependencies": [
         "pr-381-4ce1e3a93b76-10776e5d029d",
         "pr-411-918ef1f87960-aa09de6d7b58",
@@ -29,7 +53,7 @@
       ],
       "report": "reports/pr-514-2e5a802acea0-0d31e6951918.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48423568389",
-      "updatedAt": "2026-12-09T23:53:21.293Z",
+      "updatedAt": "2026-12-09T23:53:28.467Z",
       "commentId": 7569054710,
       "needsResume": true
     },
