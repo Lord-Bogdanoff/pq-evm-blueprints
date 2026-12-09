@@ -15,6 +15,23 @@
       "title": "Hegota EIP-8141 contract proof-frame milestone is false as enrolled: omitting env.tx.frames[index]? = some frame makes txEnv.pure false",
       "status": "credited",
       "points": "475",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "5276",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "5276",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "556",
+        "total_award_budgets": "115475",
+        "total_awarded": "115085",
+        "total_impact_points": "4709",
+        "total_initial_points": "110376",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21331",
+        "transferable": false
+      },
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-395-659e560d45e0-090a6d73949e.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48234606682",
-      "updatedAt": "2026-12-09T05:19:45.178Z",
+      "updatedAt": "2026-12-09T05:19:51.159Z",
       "commentId": 7540588385,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-389-4f12bc51ba03-a60dc6d615e5",
