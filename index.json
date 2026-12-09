@@ -15,13 +15,30 @@
       "title": "On-chain WHIR verifier grinding budget: exact minima for the deployed LeanPcs8288Verifier profiles",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "0",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "0",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "0",
+        "total_award_budgets": "121375",
+        "total_awarded": "120985",
+        "total_impact_points": "4879",
+        "total_initial_points": "116106",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "22781",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-496-90928980f322-5d92438d3561.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48334149745",
-      "updatedAt": "2026-12-09T15:51:49.830Z",
+      "updatedAt": "2026-12-09T15:51:57.204Z",
       "commentId": 7556295945,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-495-b329f67f203d-02785fae0d61",
