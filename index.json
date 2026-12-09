@@ -15,6 +15,23 @@
       "title": "P-256 (EthLib#5604): EIP-8141 PROOF frame hasClaim at 0x81a2 and defaultVerifyCode refusal",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "150",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "150",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "30",
+        "total_award_budgets": "127825",
+        "total_awarded": "127435",
+        "total_impact_points": "5059",
+        "total_initial_points": "122376",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "23891",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-524-9327616ab421-d48d7f4904e4.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48423568389",
-      "updatedAt": "2026-12-09T23:40:54.901Z",
+      "updatedAt": "2026-12-09T23:41:00.695Z",
       "commentId": 7568373821,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-513-fb0890c11e6f-b63a5f186c70",
