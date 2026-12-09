@@ -15,6 +15,23 @@
       "title": "From PQ, one epoch keeps the exit-queue ceiling raised by the cost owed, though new legacy keys now exit at once",
       "status": "credited",
       "points": "650",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1250",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1250",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "250",
+        "total_award_budgets": "127025",
+        "total_awarded": "126455",
+        "total_impact_points": "4879",
+        "total_initial_points": "121576",
+        "total_note_points": "12000",
+        "total_reserved_points": "570",
+        "total_returned_points": "23731",
+        "transferable": false
+      },
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-500-5466dba862fa-d2e3d2c18a77.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48423149979",
-      "updatedAt": "2026-12-09T23:17:29.887Z",
+      "updatedAt": "2026-12-09T23:17:36.221Z",
       "commentId": 7559372424,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-487-0e6480bdcdbf-651d457340f5",
