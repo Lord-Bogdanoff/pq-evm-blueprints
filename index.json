@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "From PQ, EthLib's honest block passes processBlock with a full parent payload carrying execution requests (HonestBlock without parentRequests)",
       "status": "credited",
-      "points": "380",
+      "points": "382",
       "walletTotalPoints": {
         "impact_points": "2823",
         "initial_points": "26747",
@@ -35,15 +35,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "2",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-471-d588b1c9b047-69692c411f98",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "93",
+        "returned_points": "2",
         "allocations": [
           {
             "band": 1,
@@ -68,7 +68,7 @@
       ],
       "report": "reports/pr-471-d588b1c9b047-69692c411f98.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48270867420",
-      "updatedAt": "2026-12-09T10:11:32.251Z",
+      "updatedAt": "2026-12-09T10:11:39.598Z",
       "commentId": 7546908294,
       "needsResume": true
     },
