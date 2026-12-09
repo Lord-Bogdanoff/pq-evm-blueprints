@@ -15,6 +15,23 @@
       "title": "Hegota ECDSA retirement is permanent over every EthLib chain: EIP-3607, EIP-7702, EIP-8141 default-code and EIP-8151 gates stay closed, SETCODEFROM included",
       "status": "credited",
       "points": "900",
+      "walletTotalPoints": {
+        "impact_points": "2761",
+        "initial_points": "25954",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "28715",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "6024",
+        "total_award_budgets": "112325",
+        "total_awarded": "111935",
+        "total_impact_points": "3734",
+        "total_initial_points": "108201",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21236",
+        "transferable": false
+      },
       "awardBudget": "900",
       "initialPaid": "720",
       "impactReserve": "180",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-448-72d5f4d89286-6e1aba68d6de.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48221070495",
-      "updatedAt": "2026-12-09T03:49:07.595Z",
+      "updatedAt": "2026-12-09T03:49:13.361Z",
       "commentId": 7539282882,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-447-db1ff1b95210-8ee60ea6f580",
