@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Spx: word-aligned copyToMemory for CALLDATACOPY and CODECOPY, exact frame and gas",
       "status": "credited",
-      "points": "180",
+      "points": "210",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "180",
@@ -35,15 +35,15 @@
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "30",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-485-00b4415416b0-a2e43b88c696",
-        "status": "provisional",
+        "status": "settled",
         "budget": 45,
         "band_points": 15,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "15",
+        "returned_points": "30",
         "allocations": [
           {
             "band": 1,
@@ -60,7 +60,7 @@
       ],
       "report": "reports/pr-485-00b4415416b0-a2e43b88c696.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48315473930",
-      "updatedAt": "2026-12-09T14:01:07.076Z",
+      "updatedAt": "2026-12-09T14:01:15.029Z",
       "commentId": 7551640480,
       "needsResume": true
     },
