@@ -15,6 +15,23 @@
       "title": "EIP-8141 frame transactions: blob-version validity, the block-reservation identity, and escrow coverage over EthLib@7e6e4b91",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "300",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "300",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "60",
+        "total_award_budgets": "115625",
+        "total_awarded": "115235",
+        "total_impact_points": "4709",
+        "total_initial_points": "110526",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21361",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-461-8257d8fc5bd8-d209f47784cc.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48245421113",
-      "updatedAt": "2026-12-09T06:57:59.089Z",
+      "updatedAt": "2026-12-09T06:58:06.598Z",
       "commentId": 7542726422,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-460-834377a76c61-06e8f18d832b",
