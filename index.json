@@ -13,15 +13,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "EIP-8151 ECRECOVER opt-in isolation v2: recovery-call completeness and PQ silencing",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "statement or artifact already reserved credited or historical",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-503-c826a58cf854-7075c3db9d99.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48368449549",
-      "updatedAt": "2026-12-09T18:31:29.913Z",
+      "updatedAt": "2026-12-09T18:31:33.958Z",
       "commentId": 7559640999,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-502-d5bb18e04cc6-31754b6299cb",
