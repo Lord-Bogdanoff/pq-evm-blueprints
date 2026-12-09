@@ -15,6 +15,23 @@
       "title": "From PQ, exactly when gossip accepts or ignores an aggregate: aggregation committee, leanXMSS aggregator signature and EIP-8530 aggregate proof",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "150",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "150",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "30",
+        "total_award_budgets": "116250",
+        "total_awarded": "115860",
+        "total_impact_points": "4771",
+        "total_initial_points": "111089",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "21424",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-470-3c2d95dbf8a0-2eb39cddb94a.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48269295352",
-      "updatedAt": "2026-12-09T09:38:26.008Z",
+      "updatedAt": "2026-12-09T09:38:32.218Z",
       "commentId": 7546269152,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-468-546487a81444-271c6211c84e",
