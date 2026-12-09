@@ -15,6 +15,23 @@
       "title": "EIP-8141 uncommitted witness substitution preserves EthLib frame transaction admission and frame observations",
       "status": "credited",
       "points": "150",
+      "walletTotalPoints": {
+        "impact_points": "2916",
+        "initial_points": "26899",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "29815",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "6089",
+        "total_award_budgets": "122000",
+        "total_awarded": "121610",
+        "total_impact_points": "4879",
+        "total_initial_points": "116731",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "22906",
+        "transferable": false
+      },
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-499-7ef805711167-0dc687f374e6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48355629507",
-      "updatedAt": "2026-12-09T17:20:49.753Z",
+      "updatedAt": "2026-12-09T17:20:55.587Z",
       "commentId": 7559208765,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-159-45e175a07deb-2190551c8fab",
