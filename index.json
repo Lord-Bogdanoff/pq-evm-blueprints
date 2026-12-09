@@ -15,13 +15,30 @@
       "title": "EIP-7906: failed ASSERT restores the validation checkpoint and discards the body suffix",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3500",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "300",
+        "points": "3500",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1140",
+        "total_award_budgets": "121375",
+        "total_awarded": "120985",
+        "total_impact_points": "4879",
+        "total_initial_points": "116106",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "22781",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-495-b329f67f203d-02785fae0d61.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48334149745",
-      "updatedAt": "2026-12-09T15:42:06.315Z",
+      "updatedAt": "2026-12-09T15:42:13.783Z",
       "commentId": 7555946439,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-493-3c8696bf27d5-5346b87926dd",
