@@ -1,6 +1,31 @@
 {
   "entries": [
     {
+      "id": "pr-460-834377a76c61-06e8f18d832b",
+      "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-evm-blueprints",
+      "pr": 460,
+      "head": "834377a76c61ca2bded3fc288663b1511ee750c3",
+      "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+      "policy": "3424eb3ec271d5cdf880294c1708e65287742cac4a88e9855bdfd13517c857f2",
+      "protocolCommit": "bbc8ea8ac7a7b9c856eaedb01a9b18baa63c4c0a",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "From PQ, honest attestations pass after a full parent payload with any execution requests, budget carried (IV-G CL-B1 validity, EthLib#5566)",
+      "status": "provisional",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-380-c88d3d0344c1-2203bd43021e"
+      ],
+      "report": "reports/pr-460-834377a76c61-06e8f18d832b.json",
+      "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48245421113",
+      "updatedAt": "2026-12-09T06:58:36.562Z",
+      "commentId": 7541877753,
+      "needsResume": true
+    },
+    {
       "id": "pr-461-8257d8fc5bd8-d209f47784cc",
       "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
       "chainId": 61999,
@@ -53,31 +78,6 @@
       "updatedAt": "2026-12-09T06:58:06.598Z",
       "commentId": 7542726422,
       "needsResume": false
-    },
-    {
-      "id": "pr-460-834377a76c61-06e8f18d832b",
-      "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-evm-blueprints",
-      "pr": 460,
-      "head": "834377a76c61ca2bded3fc288663b1511ee750c3",
-      "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
-      "policy": "3424eb3ec271d5cdf880294c1708e65287742cac4a88e9855bdfd13517c857f2",
-      "protocolCommit": "bbc8ea8ac7a7b9c856eaedb01a9b18baa63c4c0a",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "From PQ, honest attestations pass after a full parent payload with any execution requests, budget carried (IV-G CL-B1 validity, EthLib#5566)",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-380-c88d3d0344c1-2203bd43021e"
-      ],
-      "report": "reports/pr-460-834377a76c61-06e8f18d832b.json",
-      "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48241027443",
-      "updatedAt": "2026-12-09T06:15:40.745Z",
-      "commentId": 7541877753,
-      "needsResume": true
     },
     {
       "id": "pr-395-659e560d45e0-090a6d73949e",
