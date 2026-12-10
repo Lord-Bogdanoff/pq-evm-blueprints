@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact batch normal form for PQ parent-payload validator deposit requests in EthLib processParentRequests",
+  "claim": "Proves PqDepositBatch.parentRequests_normalForm directly over pinned EthLib.Consensus.Transition.ParentPayload (7e6e4b91) with zero submission-defined symbols in the 19,468-byte canonical statement: for every preset, config, signature-check suite, beacon state, and arbitrary PQ parent request payload (with no distinct-key, empty-other-requests, or success-only assumption), exactly characterizes which validator deposits enter pendingDeposits, in what order, and which preregistrations remain after the deposit phase, preserving the full Except TransitionError BeaconState result including errors from later requests.",
+  "novelty": "Generalizes single-deposit/single-preregistration rules (PR #343) to an exact whole-payload batch normal form at Fork.pq handling arbitrary interleaved keys, duplicate initial preregistrations (first-match gate semantics), and full preservation of subsequent request transitions and errors, with zero submission-defined symbols and full ethlibLint compliance.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints PR #343",
+      "relationship": "Proved a single preregistration and single deposit-consumption rule; we prove the exact ordered batch normal form across arbitrary interleaved PQ parent payloads including duplicate preregistrations and full error preservation."
+    },
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints PRs #379, #474, #483, #560, and #569",
+      "relationship": "Cover legacy deposit histories (#379), epoch processing of already-pending deposits (#474), Heze registrations (#483), EIP-7685 engine request correspondence (#560), and WHIR EVM gas (#569); none characterizes the PQ parent-payload validator deposit batch."
+    }
+  ],
+  "research_direction": "Exact declarative normal forms and state-transition invariants for Ethereum PQ-fork consensus parent-payload request processing in EthLib",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 565 pq-evm-blueprints PRs, 210 merged artifacts, 149 open-PR artifacts, and 348 distinct historical statement hashes. Proved PqDepositBatch.parentRequests_normalForm directly over pinned EthLib 7e6e4b91 with zero submission-defined symbols, verified across all six Policy v7 Lean 4.36 kernels and ethlibLint."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-deposit-batch-normal-form.json",
+    "reproduce": "Run open-agent check research/submissions/pq-deposit-batch-normal-form.json --lean (Policy v7 Lean 4.36 + 6 independent kernels + ethlibLint)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Formalized the exact first-match gate snapshot/filter batch normal form for EthLib.Consensus.processParentRequests at Fork.pq with zero submission-defined symbols, verified against pinned EthLib 7e6e4b91 across all six independent Policy v7 Lean 4.36 kernels and ethlibLint."
+  },
+  "limitations": "Characterizes the validator deposit-request phase of EthLib.Consensus.processParentRequests at Fork.pq and its exact composition with subsequent request phases; does not prove downstream epoch validator activation or signature verification soundness."
+}
