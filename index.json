@@ -15,6 +15,23 @@
       "title": "EthLib#5604/EIP-8250 FrameGas: the single-use nonce sequence is unpriced, with the exact gas saved",
       "status": "credited",
       "points": "225",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "550",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "550",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "110",
+        "total_award_budgets": "130050",
+        "total_awarded": "129660",
+        "total_impact_points": "5251",
+        "total_initial_points": "124409",
+        "total_note_points": "12000",
+        "total_reserved_points": "390",
+        "total_returned_points": "24144",
+        "transferable": false
+      },
       "awardBudget": "225",
       "initialPaid": "180",
       "impactReserve": "45",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-540-515951def40e-c42570f1f038.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48445594619",
-      "updatedAt": "2026-12-10T01:53:42.213Z",
+      "updatedAt": "2026-12-10T01:53:48.160Z",
       "commentId": 7571287819,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-535-d98e9786535f-c4daa2c46b19",
