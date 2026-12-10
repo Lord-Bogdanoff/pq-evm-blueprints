@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "EIP-8479 LeanDA: the 953-byte EVM cell-opening verifier binds row count, cell and path, or exposes a Keccak-256 collision at a named hash call",
       "status": "credited",
-      "points": "520",
+      "points": "521",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "1157",
@@ -35,15 +35,15 @@
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "1",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-521-cf3e551ac112-69d1ed31f9c6",
-        "status": "provisional",
+        "status": "settled",
         "budget": 130,
         "band_points": 43,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "129",
+        "returned_points": "1",
         "allocations": [
           {
             "band": 1,
@@ -68,7 +68,7 @@
       ],
       "report": "reports/pr-521-cf3e551ac112-69d1ed31f9c6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48440690699",
-      "updatedAt": "2026-12-10T01:29:14.444Z",
+      "updatedAt": "2026-12-10T01:29:21.733Z",
       "commentId": 7570895663,
       "needsResume": true
     },
