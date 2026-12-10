@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "ADDMOD, MULMOD and MOD for the credited symbolic EVM executor, shown on a 1,241-byte packed KoalaBear^5 WHIR fold kernel in EthLib runFrame",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-214-20e57052bed2-8cef7b3043cb"
+      ],
       "report": "reports/pr-522-fe54583971d2-ebfb0af67313.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48445594619",
-      "updatedAt": "2026-12-10T01:56:24.749Z",
+      "updatedAt": "2026-12-10T01:56:30.137Z",
       "commentId": 7571737679,
       "needsResume": true
     },
