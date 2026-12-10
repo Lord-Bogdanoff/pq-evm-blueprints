@@ -20,14 +20,38 @@
       "impactReserve": "130",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-521-cf3e551ac112-69d1ed31f9c6",
+        "status": "provisional",
+        "budget": 130,
+        "band_points": 43,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-350-33ebb243f7e1-ecc43d5010fc",
+            "points": "43",
+            "reason_excerpt": "Useful but replaceable infrastructure. The credited record states that EthLib Keccak-256 'has the same 32 bytes as leanVM's'. The downstream ethKeccak_eq proof applies precisely this equality to both collision inputs, converting the extracted leanVM collision into the EthLib collision required by the conclusion. This is substantive cross-library compatibility reuse, but only the hash-agreement conjunct is used; the broader signature-extraction result earns no additional credit. Award: 43 reserve points, with no discovery credit for known hash compatibility.",
+            "reason_hash": "4aabf60f25d7cf0fc75996e5cdb51fbce99176733127a6d7293f910569ae967b"
+          },
+          {
+            "band": 2,
+            "id": "pr-438-c08dbb39e688-90b10df2eddb",
+            "points": "86",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure. The credited record supplies a '953-byte LeanDA cell and contiguous-slice opening verifier runtime' and a theorem 'stated over EthLib's processMessage and leanVM b813e679's LeanDa.verifyCellWith'. The downstream proof takes this runtime as its witness and applies the single-cell equivalence separately to both successful executions, obtaining the accepted openings needed by its collision-extraction argument. Replacing this dependency would require rebuilding the deployed-verifier execution bridge, not merely substituting a standard lemma. Credit ",
+            "reason_hash": "6dfe09591d3972859aeac56f10090fdc1e3a40a358397477faf2355b62374202"
+          }
+        ],
+        "reason": "Three bands total allocate 129 points from the existing 130-point reserve; the remaining 1 point returns to the downstream contributor. The upfront 520-point payout and fixed 650-point result budget remain unchanged. The two awards recognize distinct mathematical roles: hash-definition compatibility and the deployed-execution-to-opening bridge. The supplied evidence supports neither artificial splitting nor circular attribution, and no overlapping functionality is credited twice. Identity arrangements do not affect this assessment. No recursive attribution is made."
+      },
       "dependencies": [
         "pr-350-33ebb243f7e1-ecc43d5010fc",
         "pr-438-c08dbb39e688-90b10df2eddb"
       ],
       "report": "reports/pr-521-cf3e551ac112-69d1ed31f9c6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48440690699",
-      "updatedAt": "2026-12-10T01:17:00.909Z",
+      "updatedAt": "2026-12-10T01:17:08.577Z",
       "commentId": 7570895663,
       "needsResume": true
     },
