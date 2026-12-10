@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "The credited M5-v2 leanSPHINCS runtime is unsound as an EIP-8141 contract proof verifier: from Hegota its proof frame succeeds on every 7,740-byte proof",
       "status": "credited",
-      "points": "260",
+      "points": "262",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "485",
@@ -35,15 +35,15 @@
       "awardBudget": "325",
       "initialPaid": "260",
       "impactReserve": "65",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "2",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-514-2e5a802acea0-0d31e6951918",
-        "status": "provisional",
+        "status": "settled",
         "budget": 65,
         "band_points": 21,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "63",
+        "returned_points": "2",
         "allocations": [
           {
             "band": 2,
@@ -70,7 +70,7 @@
       ],
       "report": "reports/pr-514-2e5a802acea0-0d31e6951918.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/48428795926",
-      "updatedAt": "2026-12-10T00:01:11.610Z",
+      "updatedAt": "2026-12-10T00:01:19.452Z",
       "commentId": 7569054710,
       "needsResume": true
     },
