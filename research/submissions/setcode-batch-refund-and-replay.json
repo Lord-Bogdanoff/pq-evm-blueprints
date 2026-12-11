@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EIP-7702 batch settlement: exact refunds, nonce thresholds and cross-transaction replay",
+  "research_direction": "Execution-layer account migration: independently validate SetCode batches and their retries.",
+  "claim": "For a successful SetCode batch, refund equals the fork rate (12500 before Glamsterdam, otherwise zero) times the change in summed nonce plus absence indicators. With readable delegable code, each authority contributes its input-derived accepted count, minus the first if initially absent. A nonce threshold n+k is reached iff n through n+k-1 occur as a subsequence of its in-scope signed nonce stream. After incorporation, any list of those accepted tuples, mixed across authorities in any order with arbitrary repetitions, does nothing but mark the recovered authorities as read and accessed. An appended tuple increments nonce and installs or clears code exactly at the chain, signature, nonce and code guards.",
+  "novelty": "A finite potential cancels intermediate states and corrects for first-time account creation. The rank criterion needs no simulation; the retry equality fixes the meter, refund and write sets.",
+  "prior_art": [
+    {
+      "reference": "EthLib 7e6e4b91, Proofs.Transactions.Authorization",
+      "relationship": "Supplies single-step behavior and an ordered per-authority account projection; not a global refund law, input threshold iff, or cross-transaction retry normal form."
+    },
+    {
+      "reference": "pq-evm-blueprints #371 and #448",
+      "relationship": "The former models one replay with abstract accounts; the latter proves retirement for regular code. Neither computes batch refunds or retry results on the pinned processor."
+    }
+  ],
+  "limitations": "Covers the authorization prelude, not whole transactions. Endpoint accounting needs no code assumption. Stale tuples are skipped, not transaction failures. No hash injectivity assumption.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived a nonce/existence potential and a greedy subsequence rank; carried accepted tuples across transaction-state incorporation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/setcode-batch-refund-and-replay.json",
+    "reproduce": "Check AuthorizationLedger.batch. Eight public tuples test all six nonce orders, revocation, mixed retries, scope and one-unit boundaries."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original accounting, order and cross-transaction proofs and interpreter fixtures."
+  }
+}
