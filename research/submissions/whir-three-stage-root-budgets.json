@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-A: Sharp residual root budgets for two conditional three-stage WHIR envelopes",
+  "claim": "For any finite bad transcript set covered by algebraic hits and three query survivors, assume per-root mass at most 528417^5/2^250, initial survivor mass at most 2^-p and successive count ratios bounded by x/65536 per stage. Johnson-style (p=22, queries 56/45/37, x=16864/12066/8672, d=22) and hypothetical MCA-style (46, 85/43/29, 32768/16384/8192, 21) yield bad count times 2^128 at most population. The exact sum certificate passes iff extra roots are at most 24289 and 62271713 respectively. Base allowance: 16 times the sum of powers of two at d,d-3,d-6 for OOD lists, 2^18+2^14+2^10 folding, 3*8+12 quadratic checks and 63 terminal roots.",
+  "novelty": "Computes tight integer headroom with nonuniform atoms, unequal query depths and positive Johnson-style agreement slack. Derives the global count from local survivor inequalities without independence across stages.",
+  "prior_art": [
+    {
+      "reference": "whir-fp5-exact-fibers; whir-union-bound-gate; whir-johnson-128-soundness-audit",
+      "relationship": "Uses the reported sampler atom as a hypothesis and studies new illustrative budgets, not a repair of the audited baseline."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-three-stage-root-budgets.json",
+    "reproduce": "Check WhirEnvelope.threeStage with the policy v7 Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted design of the two envelopes and Lean proofs."
+  },
+  "limitations": "Proposed schedules only. No verifier refinement, list or proximity proof, Fiat-Shamir reduction, or derivation of the root cover or PoW bounds. Neither branch establishes deployed security; MCA is not asserted.",
+  "research_direction": "II-A WHIR soundness composition",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Solved for spare root counts by clearing the dyadic denominators and checking adjacent integer endpoints."
+  }
+}
