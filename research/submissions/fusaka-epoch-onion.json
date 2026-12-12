@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 24-byte Fusaka hash-onion verifier at 91k + 26 gas with exact equivocation witnesses",
+  "claim": "For every k below 2^256, root, seed and surplus gas, a Fusaka frame with stack [k,seed,root], 32 bytes of scratch memory and 91k+26+surplus gas reaches PC 23 with just the equality bit for H^k(seed)=root and exactly the surplus left. H hashes the big-endian word with KECCAK256. Memory size, transaction state, substate and return data are preserved. Given one valid seed, a distinct seed verifies at the same depth iff some aligned pair of unequal intermediate words before k has equal one-step hashes.",
+  "novelty": "The proof links a runtime countdown and scratch-word rewrite to the entire iterated commitment check. It characterizes a second opening in both directions by a second preimage on the honest path, without assuming global injectivity.",
+  "prior_art": [
+    {
+      "reference": "Onion.ratchet (single-epoch check)",
+      "relationship": "The single link motivates the iterated check; the bytecode proof is independent."
+    },
+    {
+      "reference": "EthLib.Execution.Proofs.Evm.Logic.Known and Stack",
+      "relationship": "The opcode triples supply operational steps, not the countdown invariant or the path equivalence."
+    }
+  ],
+  "research_direction": "IV-E: Rollup hash-onion commit-reveal verification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed a loop with one reusable memory word and derived the gas identity from its two control paths. Proved the aligned merge criterion separately by induction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fusaka-epoch-onion.json",
+    "reproduce": "Check EpochOnion.refinement under the pinned Policy v7 Lean 4.36 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted bytecode design, Lean proof, and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Internal stack ABI at STOP entry, not a calldata wrapper or persistent update. No underfunded execution result, epoch scheduling guarantee or computational hardness claim."
+}
