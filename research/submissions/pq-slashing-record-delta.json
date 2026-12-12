@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact validator-record changes under PQ attester and proposer slashings",
+  "claim": "For every preset, configuration, signature checker and PQ state, a successful processAttesterSlashing or processProposerSlashing preserves the current epoch and changes at least one validator lookup. At every index the full lookup changes iff the index is targeted and its original record is slashable at the original epoch. Targets are the intersection of the two attesting lists or the singleton proposer respectively. Every changed record ends flagged as slashed.",
+  "novelty": "An existential final flag does not identify a fresh change: a common signer may already be slashed. This theorem computes the entire nonempty support of changes from pre-state eligibility, including preservation of whole records for ineligible common signers. It treats both processors through one fold invariant, not a quorum drift or key migration bound.",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib@7e6e4b91, Consensus.Proofs.Transition.Block and Invariants",
+      "relationship": "Uses the successful run decompositions, persistence of flags and mutator frame. Strengthens the attester witness and outside-flag bounds to a pointwise equivalence for full lookups."
+    },
+    {
+      "reference": "EthLib.Consensus.Proofs.DirectSafety.IntervalFunding",
+      "relationship": "Adapts its private off-index registry argument for one slash to propagate pre-state reads through the candidate fold."
+    }
+  ],
+  "research_direction": "CL-B1: exact PQ slashing accountability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compare the validator read at each fold step with its original value. Separate the head index using persistent flags, and reduce proposer success to a singleton fold."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-slashing-record-delta.json",
+    "reproduce": "Run the policy v7 full Lean verifier on SlashingDelta.pq_slashing_exact with no submission dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification against the pinned transition modules."
+  },
+  "limitations": "Conditional on processor success. Does not establish cryptographic authenticity, characterize failure cases or compute rewards and penalties."
+}
