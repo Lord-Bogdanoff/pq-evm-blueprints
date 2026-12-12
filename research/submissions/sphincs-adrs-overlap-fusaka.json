@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 12-byte Fusaka leanSPHINCS ADRS packing and truncated Keccak kernel at exactly 69 gas",
+  "claim": "For every public seed, Sphincs.Address, digest x and gas g, start the literal program at PC zero with empty memory and stack [0,P||X,16,A||X,32,B||X,0,64]. P and X are the 16-byte little-endian seed and digest; A and B split the serialized address in half. For any bounded frame and child runner satisfying the stated entry predicate, runFrame halts with unchanged transaction state and substate and gas g minus 69 (saturating). Success iff g >= 69, returning the first 16 bytes of Keccak-256 on Sphincs.addressedHashInput seed a X. Otherwise the error is outOfGas and output is empty.",
+  "novelty": "Three overlapping word writes discard two copies of X while assembling the two ADRS halves across the word boundary. The proof connects the resulting hash and RETURN slice to the typed scheme input and covers every insufficient-gas prefix, not only a memory layout or a sufficient budget.",
+  "prior_art": [
+    {
+      "reference": "Statement.LeanSphincs and EthLib.Execution.Proofs.Evm.Logic.Rules",
+      "relationship": "Uses the scheme serializer and existing single-opcode rules; proves their composition for this concrete stack ABI."
+    }
+  ],
+  "research_direction": "IV-I leanSPHINCS Fusaka hash refinement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the overlap schedule from the pinned address layout and checked the supplied track digest and library rules. No exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-adrs-overlap-fusaka.json",
+    "reproduce": "Replay Main.packed with the policy v7 Lean 4.36 verifier and pinned libraries."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, Lean proof and verification."
+  },
+  "limitations": "The kernel starts with three prepared words and offsets on stack. Gas excludes caller setup and address serialization. Covers one digest payload, not signature verification."
+}
