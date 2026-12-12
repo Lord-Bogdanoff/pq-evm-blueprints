@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-D: A 256-bit root limits unconditional actual-deposit binding for single withdrawals",
+  "claim": "For every map from two ordered 192-bit notes to one 256-bit root, every injective position-tagged nullifier function, and any verifier and gas function of root, nullifier and proof, suppose each note in every history has an accepted proof at most 600000 gas. Then at least (2^128 - 1) * 2^256 histories admit an accepted proof within the same budget for a nullifier distinct from both deposited tags, drawn from another history with the same root.",
+  "novelty": "The bound counts affected histories, not just one collision. A differing coordinate supplies a nullifier absent from both actual slots. The result transfers the full gas bound without assuming that two distinct proofs cost the same.",
+  "prior_art": [
+    {
+      "reference": "Finite pigeonhole principle",
+      "relationship": "Count singleton root fibers by injection, then transport the complete withdrawal from another history."
+    }
+  ],
+  "research_direction": "II-D single-withdrawal information-theoretic binding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from counting singleton fibers while examining the requested gas and binding conditions. Search limited to local track materials and hosted declaration lookups; no priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pool-root-capacity.json",
+    "reproduce": "Replay Pool.rootCapacity from the full Lean bundle under policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted model design, finite counting proof and verifier specialization."
+  },
+  "limitations": "This is a barrier, not a positive construction. It assumes completeness under the cap, not an EVM cost derivation. It concerns actual history with no auxiliary history-dependent state, not SNARK soundness for existential openings. It gives no efficient collision finder or bound against computational security."
+}
