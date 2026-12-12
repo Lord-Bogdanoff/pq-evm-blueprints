@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-A: An 11-byte KoalaBear inverse-witness check at exactly 20 Fusaka gas",
+  "claim": "For any two U256 inputs a,w above at most 1021 stack words, any initial frame context and any child runner with bound covering g, EthLib Fusaka runFrame on 637f000001910960011400 stops without error iff g >= 20. It then leaves g-20 gas at PC 11 and replaces the pair by the bit for a mod p != 0 and a*w mod p = 1, p = 2130706433, preserving the tail. Smaller budgets halt exceptionally out of gas. Both branches preserve memory, transaction state and substate.",
+  "novelty": "The immediate modulus and SWAP2 put the witness and denominator in MULMOD order. The proof connects full-width multiplication to the nonzero-denominator predicate without assuming canonical inputs or a no-wrap bound, and covers each failed charge.",
+  "prior_art": [
+    {
+      "reference": "pq-evm-blueprints #1099, LeanPcs8288Verifier quintic product reduction",
+      "relationship": "That kernel reduces a quintic product. This separate base-field kernel validates a supplied reciprocal rather than computing or reducing a quintic product."
+    }
+  ],
+  "research_direction": "II-A: LeanPcs8288Verifier KoalaBear denominator checks",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the stack schedule and charge cases from pinned EthLib instructions. Comparison was limited to the supplied track digest; the modular inverse identity is standard."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/koalabear-inverse-witness-fusaka.json",
+    "reproduce": "Check Inverse.kernel with the policy v7 full Lean 4.36 verifier and pinned EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted bytecode design, operational Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Checks one base-field reciprocal, not a general KoalaBear^5 inverse or the whole verifier. Inputs are stack words; witness generation, canonical encoding, calldata and caller enforcement of the flag are outside the theorem."
+}
