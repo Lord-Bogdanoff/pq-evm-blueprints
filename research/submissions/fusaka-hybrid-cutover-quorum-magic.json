@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 14-byte Fusaka hybrid wallet cutover and quorum gate at exactly 29 gas",
+  "claim": "For arbitrary 256-bit epoch, cutover, quorum and count, Boolean ECDSA and PQ verdicts, initial frame context, gas g and child runner, EthLib runFrame executes 0x10161791101516631626ba7e0200 from the specified six-word stack without error iff g >= 29. It stops at PC 14 with g - 29 gas and the single word 0x1626ba7e iff count reaches quorum and either PQ passed or ECDSA passed strictly before cutover; otherwise the normal result is zero. Below 29 gas it halts out of gas with no gas left. Transaction state, substate and memory are unchanged throughout both outcomes.",
+  "novelty": "Combines a strict legacy expiry and inclusive signer threshold with literal PUSH4 magic selection. The proof composes exact instruction budgets, covering every underfunded prefix as well as both normal decisions.",
+  "prior_art": [
+    {
+      "reference": "ERC-1271: Standard Signature Validation Method for Contracts",
+      "relationship": "Uses its success constant at the stack boundary, not its ABI implementation."
+    },
+    {
+      "reference": "Hybrid.cutover",
+      "relationship": "Complements abstract cutover reasoning with a concrete Fusaka interpreter theorem for a quorum-gated policy."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fusaka-hybrid-cutover-quorum-magic.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, Lean proof and verification."
+  },
+  "limitations": "Stack-level decision kernel for an ERC-4337 or Safe adapter, not an external ABI return. Assumes supplied epoch, threshold, distinct signer count and verifier bits. Does not authenticate these inputs, check SPHINCS- signatures, or establish account integration.",
+  "research_direction": "Hybrid wallet cutover and threshold enforcement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed a branch-free stack schedule and proved its full gas partition by composing non-message steps in the pinned EthLib interpreter."
+  }
+}
