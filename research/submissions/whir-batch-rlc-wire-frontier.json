@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-A: Sharp batched RLC and Merkle gas feasibility under a two-layer WHIR error certificate",
+  "claim": "For 1 <= B <= 64, the 128-bit certificate B-1 + 2^(136-q) + 2^(136-2r) <= 256 (truncated natural exponents) holds exactly for q>=129 and r>=65. Over 2^136 equiprobable distinct field challenges, a nonzero error polynomial of degree <B and two exceptional sets of the indicated sizes cover at most a 2^-128 fraction under this certificate. With B-1 modular Horner steps per first-layer query and 20/16 pair hashes per query, (129,65) uniquely minimizes core gas at 152040 + 2064(B-1). For fixed saved sibling count, other tokens and extra execution gas E, some certified schedule fits 1.5M iff its minimum-schedule tokens T satisfy T<=147900 and 2064(B-1)+E+4T<=1326960.",
+  "novelty": "Joins an actual polynomial root count to a sharp query-pair optimum and a two-sided Fusaka token and execution feasibility test. The test exposes the obstruction from sending all 3620 sibling words uncompressed.",
+  "prior_art": [
+    {
+      "reference": "pq-evm-blueprints: whir-exact-query-frontiers and whir-multiproof-calldata-floor",
+      "relationship": "Related query and calldata analyses; here a batch-size-dependent RLC term enters both the certificate and execution budget."
+    }
+  ],
+  "research_direction": "II-A LEANSTARK batched opening budgets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the integer certificate and feasibility reduction using the local track digest and pinned EthLib prices. Search was limited to these materials; no priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-batch-rlc-wire-frontier.json",
+    "reproduce": "Check BatchFrontier.schedule with the policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted modeling, Lean proof and verification."
+  },
+  "limitations": "Conditional model, not a 0x11 verifier. Assumes event cover, layer rates, field sampling and path depths. Charges four tokens for a tag and 128 per transmitted sibling. No proof of achievable compression, remaining gas, field implementation or Fiat-Shamir security."
+}
