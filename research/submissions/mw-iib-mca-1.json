@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-B: Unique gas optimum for a two-round WHIR-style MCA-128 opening model under the Fusaka floor",
+  "claim": "For every split (k,8-k), 1 <= k <= 7, natural query counts a,b and PoW p <= 20, set x=2a+p and y=(k+1)b+p. The modeled error 2^-x + 2^-y + 2^-150 is at most 2^-128 iff both exponents reach 129 and one reaches 130. For every fixed extra execution charge E, the unique feasible minimizer is (4,4), queries (55,22), p=20. It attains max(3231240,1368390+E) gas; every other feasible schedule costs strictly more. Domain logs 22 and 21 yield path lengths 22-k and 13. Each opening pays one leaf hash and one two-word hash per sibling.",
+  "novelty": "An exact dyadic test eliminates unbounded query variables before comparing seven fold splits. The same minimizer survives both the calldata-floor and execution-dominated regimes, with no rounding of bit estimates.",
+  "prior_art": [
+    {
+      "reference": "whir-exact-query-frontiers",
+      "relationship": "Related query-budget question; here the fold split varies and the objective is gas in a separate two-round model."
+    },
+    {
+      "reference": "EthLib.Execution.Evm.Gas.Prices; EIP-7623",
+      "relationship": "Uses Fusaka transaction and Keccak prices directly from EthLib."
+    }
+  ],
+  "research_direction": "II-B conjectured proximity and Merkle opening gas",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived an integer union test and compared each fold split in Lean. Prior-art review limited to the supplied track digest and hosted price declarations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw-iib-mca-1.json",
+    "reproduce": "Check McaSplit.frontier with the policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted model design, Lean proof and verification."
+  },
+  "limitations": "Conditional arithmetic model only. Assumes conjectural rate errors, PoW credit and a fixed residual; not a protocol soundness proof. All-nonzero 32-byte elements and siblings, no path sharing or schedule-dependent overhead beyond opening hashes. Not a full verifier benchmark or a global ladder record."
+}
