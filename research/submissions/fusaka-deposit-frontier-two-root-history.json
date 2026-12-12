@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 68-gas Fusaka deposit frontier compression and two-root history check",
+  "claim": "For arbitrary incoming node, side, expired root, prior root, query, and non-pure Fusaka Nat-meter frame with 64 bytes of memory, Deposit.insert proves an exact runFrame result for 5052208083148284141700 with the stated stack layout. Success iff gas is at least 68. The selected child word is overwritten in big-endian order and the resulting 64 bytes hashed by KECCAK256. The final stack is the membership bit, new root, prior root and query. On success exactly 68 gas is consumed. Below threshold the frame halts out of gas with empty output. Transaction state and substate are unchanged in both cases.",
+  "novelty": "Fuses the final incremental Merkle level with eviction, logical rotation and lookup in the updated history. The predicate is over both surviving roots, not the pre-deposit pair. Exact frame equalities cover all gas budgets including partial progress.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Execution.Evm.Interpreter and EthLib.Execution.Evm.Instructions.StackOnly",
+      "relationship": "Uses the existing Fusaka dispatch, frame recursion and Keccak semantics. The literal program and proof of its post-deposit history predicate are supplied here."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fusaka-deposit-frontier-two-root-history.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the stack layout and implemented the Lean refinement and gas proof with AI assistance."
+  },
+  "limitations": "One terminal level with sibling or empty subtree already staged in the opposite word. Two logical history slots in stack order, not persistent storage. Does not prove path preparation, arbitrary tree traversal, pool accounting, or withdrawal authorization.",
+  "research_direction": "Post-BN254 privacy pool deposit refinement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the stack schedule by preserving both live roots during comparisons, then composed exact EthLib steps with a cumulative gas invariant."
+  }
+}
