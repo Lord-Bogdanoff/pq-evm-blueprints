@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-B/II-C: Exact mixed MCA and Johnson query budgets under the Fusaka calldata floor",
+  "claim": "At rate 1/4 with agreement slack 1/64, charge a common q per proof against a batch proximity budget of 2^-128. For B=1,8,16,32,64 the sharp MCA-style (17/64) and Johnson-style (33/64) minima are respectively (67,134), (69,138), (70,139), (70,140), (71,141). For arbitrary fixed overheads and positive tokens per query, prove strict gas growth, the exact cap interval separating the two endpoints, and the gas difference including the change in floor surcharge. At any q-budget the exact feasibility test for k Johnson proofs is 2^128 times [B*17^q+k*(33^q-17^q)] at most 64^q.",
+  "novelty": "Connects a mixed-assumption batch union budget to an invertible gas test. The endpoint savings formula also covers crossing the calldata floor between the two optimal query counts.",
+  "prior_art": [
+    {
+      "reference": "whir-exact-query-frontiers; whir-johnson-128-soundness-audit; pq-evm-blueprints PR 1092",
+      "relationship": "Related calculator frontiers, security caveats and two-round optimization. This proof instead varies how many batch members use each agreement bound at a common query count."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-mixed-batch-frontier.json",
+    "reproduce": "Replay WhirBatch.frontier with the pinned Lean 4.36 Policy v7 verifier and audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "WHIR proximity term only. Agreement factors are model inputs, not a proof of MCA or unconditional 128-bit soundness. Excludes other errors and grinding. One transaction, affine execution and token volume, no refunds; not measured verifier gas or a bytecode refinement.",
+  "research_direction": "II-B/II-C WHIR batch proximity and EIP-7623 gas",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Adjacent power comparisons, monotone extension and a floor-surcharge identity over EthLib prices."
+  }
+}
