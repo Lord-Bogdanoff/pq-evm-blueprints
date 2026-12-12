@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "PeerDAS rollup cell audits: indexed Merkle collision extraction, sharp 64-column recovery and 708 hash gas",
+  "claim": "For 64 degree-below-64 rows on 128 distinct field points with seven-sibling openings to a common root, a set determines the rows iff it has at least 64 columns. For any different such table and fixed rival paths, either an accepted differing cell exhibits a leaf collision or an unequal ordered node pair hashing equally on the two actual paths, or exactly h^t of 128^t ordered t-query transcripts pass, where h is the accepted index count and h <= 63. EthLib keccak256Cost charges 708 per 2048-byte leaf plus its seven 64-byte joins together.",
+  "novelty": "Links the rowwise interpolation cutoff in both directions to a prefix-local collision witness, exact repeated-index transcript counts and an EthLib hash tariff for a rollup audit instead of pairing evaluation.",
+  "prior_art": [
+    {
+      "reference": "Mathlib.LinearAlgebra.Lagrange",
+      "relationship": "Uses polynomial uniqueness and nodal products for opposite directions of the erasure threshold."
+    },
+    {
+      "reference": "EthLib.Execution.Evm.Instructions.StackOnly",
+      "relationship": "Uses the existing KECCAK256 tariff without memory growth."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/peerdas-indexed-merkle-cell-audit.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean formalization and checking."
+  },
+  "limitations": "Cell audit blueprint, not a drop-in 0x0a point proof or a full EIP-8479 or WHIR verifier. Assumes valid RS tables and honest paths. Hash functions are abstract; no quantum collision probability is asserted. The sampling ratio assumes independent uniform indices with replacement and fixed answers. Hash gas excludes encoding, memory, calldata, control and proximity checks.",
+  "research_direction": "Post-quantum PeerDAS rollup cell openings",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Combined the index-bit path invariant with a nodal perturbation and a finite function-space count for a fixed-answer audit."
+  }
+}
