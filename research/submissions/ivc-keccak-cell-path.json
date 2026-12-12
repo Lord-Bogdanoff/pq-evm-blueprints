@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "construction",
+  "title": "A 51-byte Fusaka Keccak cell-opening verifier at exactly 132d + 461 gas",
+  "claim": "For any 2048-byte cell in active memory, any d <= 255 siblings and root, and a generalized index n in [2^d,2^(d+1)), start the literal program at PC zero with n, siblings bottom-up and root on the stack. For every gas bound covering the frame and every child runner, EthLib runFrame terminates without error iff initial gas covers 132d + 461. It then returns a big-endian word, one exactly when the Keccak cell hash folded through the siblings equals the root, zero otherwise. Each level orders the pair by n mod 2 and halves n. Both verdicts preserve the complete transaction state and substate and spend exactly the threshold.",
+  "novelty": "The same bytecode hashes the raw cell, routes the two child words by complementary offsets, and checks the final root. The leading index bit terminates the loop without a separate depth counter. The formal cost covers both verdicts, not just correct paths.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Execution.Proofs.Evm.Logic.Steps and LessGas",
+      "relationship": "Uses the opcode rules and lower-gas simulation to prove the concrete verifier and its converse threshold."
+    },
+    {
+      "reference": "EIP-8479 / LeanDA",
+      "relationship": "Motivates a hash-based cell-opening interface in place of KZG point evaluation; this is a standalone binary Merkle kernel."
+    }
+  ],
+  "research_direction": "IV-C: Keccak cell openings for post-quantum PeerDAS",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed a generalized-index stack loop using parity-selected memory stores and proved the exact gas invariant by induction on the sibling list."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ivc-keccak-cell-path.json",
+    "reproduce": "Check CellPath.verifyCell in the version 2 Lean bundle using the pinned Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, Lean proof and verification."
+  },
+  "limitations": "Assumes a prepared frame and correctly shaped index. No ABI parsing, authenticity of the supplied root, collision resistance, erasure coding, or equivalence to a protocol precompile is claimed. Below threshold the result excludes error-free execution rather than specifying the fault frame."
+}
