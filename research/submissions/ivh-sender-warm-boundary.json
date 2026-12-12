@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-H: EIP-8141 SENDER warmth after PROOF, failed execution, rollback and default VERIFY",
+  "claim": "For every fork and successful Except return of executeFrame, PROOF or a failure receipt preserves the whole journal and approval context, returns zero refund and preserves the next SENDER call's initial substate and gas. PROOF starts with its own addresses plus target and empty warm keys. Rolling back to the input restores the same observations for every mode. A successful default VERIFY on a non-precompile, non-protocol target with empty code instead commits frameWarm plus target and preserves the key map. If the target was absent from the baseline SENDER substate, the new substate contains it and differs.",
+  "novelty": "Relates all failure exits to the actual downstream frameCall observer, including entry gas, and distinguishes the positive default VERIFY propagation case from proof isolation and checkpoint restoration.",
+  "prior_art": [
+    {
+      "reference": "EthLib 7e6e4b91, Execution/Transactions/FrameProcess.lean",
+      "relationship": "Provides the EIP-8141 execution, rollback and call constructors used directly in the theorem."
+    }
+  ],
+  "research_direction": "IV-H: Hegota frame access isolation and rollback",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the sender observation law by tracing the journal updates and eliminating each returned outcome of the pinned frame transition."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ivh-sender-warm-boundary.json",
+    "reproduce": "Check Main.senderWarmBoundary in the version 2 bundle under Policy v7 with Lean 4.36 and the pinned EthLib import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted formulation, Lean proof and verification of the frame boundary theorem.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Observes a constructed next call, not loop reachability: failed VERIFY invalidates the transaction. No isolation claim for successful contract VERIFY, no existence assertion for cold default approval, and no erasure of block access reads."
+}
