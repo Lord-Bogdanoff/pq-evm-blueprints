@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Fusaka KECCAK256 metering for leanSPHINCS WOTS+C walks and FORS paths",
+  "claim": "For every initial Fusaka frame with Nat meter, seed and digest, invoke literal 0x20 via Evm.step on each addressed input in walkChain or foldPath, with 96 bytes of staged scratch. For valid chain intervals a+n <= 3 the kernel succeeds iff gas >= 42n; for a FORS path of n levels iff gas >= 48n. Below threshold the result is outOfGas. Otherwise it returns the pure EVM-Keccak fold decoded as a truncated little-endian digest and the original frame with exactly that charge deducted after scratch restoration.",
+  "novelty": "Connects literal opcode dispatch and memory extraction to two upstream monadic signature traversals, including position-specific addresses and sibling order, rather than counting hash calls alone.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Cryptography.Proofs.HashSignatures and Statement.LeanSphincs",
+      "relationship": "Reuse the addressed inputs and shared recursive folds; supply an operational metered hash callback."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-fusaka-addressed-keccak-meter.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean implementation and verification."
+  },
+  "limitations": "Only the hash kernel runs in EVM bytecode. The Lean driver stages operands and memory, decodes, restores scratch and iterates without charge. No standalone EVM loop, deployed verifier cost or equivalence of independent Keccak implementations is claimed.",
+  "research_direction": "sphincs-addressed-hash-kernel-metering",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned Fusaka instruction semantics and the two monadic hash traversal definitions by induction on their lengths."
+  }
+}
