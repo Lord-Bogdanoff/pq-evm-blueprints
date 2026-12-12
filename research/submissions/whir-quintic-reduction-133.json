@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "LeanPcs8288Verifier: 42-byte Fusaka quintic product reduction at exactly 133 gas",
+  "claim": "For arbitrary Fusaka frame data, child runner, gas g and nine natural coefficients below 2^65, runFrame on the literal program with stack [p,M,c0,...,c8], p=2130706433 and M=p*2^40, stops with all five residues prepended iff g>=133. In ascending order the residues are c0+c5-c8, c1+c6, c2-c5+c7+c8, c3-c6+c8, c4-c7 modulo p. The final PC is 42 and gas g-133. Below threshold the frame halts out of gas with zero gas and empty output. Both branches preserve memory, message, transaction state, substate and return data.",
+  "novelty": "A literal stack-only reduction kernel, not a gas estimate. The bound accommodates unreduced five-term products of canonical KoalaBear limbs. X^7=X^2-X^4 and X^8=X^3+X^2-1 modulo X^5+X^2-1 explain both positive high terms in lane two. The bias M avoids subtraction underflow.",
+  "prior_art": [
+    {
+      "reference": "whir-kronecker-fp5-gas-hotspot",
+      "relationship": "The arithmetic hotspot motivates this independent operational certificate for the reduction stage after convolution."
+    }
+  ],
+  "research_direction": "II-A: WHIR quintic field bytecode refinement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the stack schedule from the quintic relation and checked it against the pinned interpreter. Prior work search limited to the supplied track digest."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-quintic-reduction-133.json",
+    "reproduce": "Check Quintic.reduce using the policy v7 full Lean verifier with the pinned EthLib interpreter."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted stack program design, arithmetic bounds and Lean execution proof."
+  },
+  "limitations": "Starts with convolution coefficients and constants on stack. Does not verify their production, compiled Solidity, the whole verifier or 128-bit soundness. Gas excludes setup."
+}
