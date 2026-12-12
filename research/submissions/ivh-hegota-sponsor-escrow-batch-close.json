@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-H: Hegota sponsor escrow survives a failed SENDER batch close with exact per-address settlement",
+  "claim": "For any fresh successful unkeyed VERIFY payment approval, the nonce state gas and escrow debit are exact. Given the paid checkpoint and a failed closing SENDER outcome with the same parent, runFrames restores all accounts, approval context and journal. The unrolled suffix retains statuses and execution gas but no logs or state gas. For every gas and fee input and successful refund and tip writes, each final balance plus its payer charge equals its initial balance plus its coinbase credit. The charge is min(escrow,burn) plus the capped tip, including payer-coinbase aliasing.",
+  "novelty": "Connects the actual approval debit, atomic batch rollback and both balance credits. This is a pointwise conservation law, not a comparison of approval encodings or a proof-frame purity result.",
+  "prior_art": [
+    {
+      "reference": "EthLib@7e6e4b91 FrameApproval, FrameProcess, FrameFees and Proofs.State.Tracker",
+      "relationship": "Uses upstream execution functions and the account update theorem; proves their combined monetary invariant."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ivh-hegota-sponsor-escrow-batch-close.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification."
+  },
+  "limitations": "Conditional on approval, a supplied checkpoint, sender execution failure and successful credits. Does not derive prefix reachability or the gas input from a whole transaction. Reads and created-account metadata are not claimed to roll back.",
+  "research_direction": "IV-H: EIP-8141 sponsor balance isolation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by tracing the post-approval checkpoint through the closing batch failure and composing the resulting account observations with both fee writes."
+  }
+}
