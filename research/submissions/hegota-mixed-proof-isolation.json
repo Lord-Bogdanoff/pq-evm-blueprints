@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Hegota mixed proof prefix: exact native and contract frame outcomes and claim visibility",
+  "claim": "For a Hegota transaction with two leading PROOF frames and a proof-free tail, take a native verifier at 0x81a1, 0x81a2 or 0x81a3 followed by an access-funded non-native, non-precompile target with readable nonempty-hash, nondelegated code. From any starting transaction state, runFrames on the pair fails at index zero on native rejection, otherwise propagates a contract execution abort or fails at index one on call error. Success retains only reads over transient-cleared state and two full-budget receipts with no logs, state gas or refund. Contract output bytes do not enter the result. HASCLAIM matches exactly either resolved triple, and SETCODEFROM rejects the static proof message before popping.",
+  "novelty": "Composes native dispatch with a concrete processMessage call at the next index, including receipt visibility and batch flags. The complete loop equality separates claim membership from execution success rather than inferring authorization from membership.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Execution.Proofs.Transactions.ProofFrame",
+      "relationship": "Uses single-frame native dispatch, receipt and failed-claim lemmas to derive the mixed two-frame transition."
+    }
+  ],
+  "research_direction": "Hegota mixed proof and migration isolation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the prefix equation from FrameProcess and FrameContext by analyzing both verifier routes and the frame loop."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hegota-mixed-proof-isolation.json",
+    "reproduce": "Verify Mixed.isolation with the policy v7 Lean 4.36 bundle checker and all six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification."
+  },
+  "limitations": "Prefix only, not transaction admission, payment or cryptographic soundness. The read-only result covers arbitrary account storage but does not model a particular EIP-8483 predeploy or consensus registration transition."
+}
