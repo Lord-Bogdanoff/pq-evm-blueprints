@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-F: exact ERC-1271 hybrid acceptance and irreversible leanSPHINCS cutover under EIP-8151",
+  "claim": "For every Hegota frame at the recovery stage, gas meter, owner, key, typed signature and committed event list, the modeled Safe adapter returns 0x1626ba7e iff pinned leanSPHINCS verifies the ECRECOVER digest and either cutover occurred or recovery names the owner, the code access is paid, and the read returns empty or delegation code. The ERC-4337 status is zero exactly on acceptance. After cutover every suffix and every replacement legacy result gives the PQ-only decision.",
+  "novelty": "Derives the exact gas and code-read witnesses from checkSignerCode rather than assuming a successful ECDSA oracle. Connects these witnesses to both wallet outcomes and proves suffix-wide independence from the legacy signer, including a missing result.",
+  "prior_art": [
+    {
+      "reference": "EthLib Evm.Call.MessageCall, Precompiles.Ecrecover and Cryptography.Proofs.HashSignatures; EIP-8151, ERC-1271 and ERC-4337",
+      "relationship": "Uses the pinned recovery, signer filter and Keccak leanSPHINCS definitions directly; the dual authorization rule and monotone migration trace are the adapter proposed here."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw-ivf-safe-hybrid.json",
+    "reproduce": "Replay Hybrid.cutover from the artifact using the pinned Lean 4.36 formal checker and semantic audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted design and Lean proof of the wallet decision, signer filter characterization and trace law.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Decision layer only, with the base recovery fee already accounted for. Assumes a trusted first digest word and committed activation events. Does not verify deployment bytecode, ABI parsing, event authorization, storage persistence, EntryPoint execution, gas feasibility or cryptographic security.",
+  "research_direction": "IV-F: hybrid wallet migration on the EVM",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Composed the pinned signer-code branch with a sticky activation fold and proved the resulting two return conventions directly."
+  }
+}
