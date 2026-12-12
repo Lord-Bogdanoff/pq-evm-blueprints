@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-H: Hegota SETCODEFROM verifier installation survives arbitrary EIP-7702 batches and disables EOA signing paths",
+  "claim": "At Hegota, commit a pending hash k at an existing account, where k reads nonempty, nondelegation code. For any chain, meter and successful authorization fold whose delegation-code hashes differ from k, the installed account has hash k and the entire account and verifier bytes survive the fold. No transaction passes the signed sender check there, every further authorization returns false at authorityAccepts, and every returned EIP-8151 checkSignerCode frame has empty output.",
+  "novelty": "Connects the deferred write to later authorization processing and both signature gates. The induction protects the code lookup as well as the account: another authority can write to the shared code table even when the protected account is untouched.",
+  "prior_art": [
+    {
+      "reference": "EthLib 7e6e4b91: SetCodeFrom, Authorization and Inclusion proofs",
+      "relationship": "Uses pending account readback, delegation locality and sender characterization. The batch invariant handles nondelegable code rather than computing accepted tuples for a delegable authority."
+    },
+    {
+      "reference": "pq-evm-blueprints #1069",
+      "relationship": "Frame-time code stability is distinct from preservation after the pending write through subsequent authorization lists."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hegota-verifier-lock.json",
+    "reproduce": "Replay Main.verifierLock with the Policy v7 full Lean verifier and pinned EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted statement design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Starts at the EIP-8298 pending write. Requires local hash separation, not global Keccak injectivity. Does not cover arbitrary contract execution, later code adoption or deletion, or verify a particular PQ algorithm.",
+  "research_direction": "IV-H Hegota account migration and verifier permanence",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the invariant directly from the pinned EthLib state, authorization and signer transitions."
+  }
+}
