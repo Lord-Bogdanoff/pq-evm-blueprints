@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-H: Hegota TXPARAM, FRAMEDATALOAD and FRAMEDATACOPY preserve state and hide proof bytes but not length",
+  "claim": "For any Hegota machine, gas meter and stack with the required operands, the three handlers at 0xb0 through 0xb2 have exact Except normal forms. Successful reads change only gas, PC and stack, plus memory for copy. Transaction state and substate are unchanged. TXPARAM keys are undefined exactly at 5, 6 and all values at least 16. Data is visible exactly when both frame indices exist and neither frame is a proof. Missing views and unavailable values give unavailable after charging, even on a zero-length copy. FRAMEPARAM key 4 returns the 256-bit length for any existing target regardless of mode.",
+  "novelty": "The theorem separates proof payload confidentiality from length visibility and connects both index checks to the shared byte source. The machine equalities include the post-charge reservoir, memory expansion and exact copied slice rather than just a gas decrease.",
+  "prior_art": [
+    {
+      "reference": "EthLib 7e6e4b91, Execution/Evm/FrameContext and Instructions/FrameData; EIP-8141 and EIP-8250",
+      "relationship": "Uses the pinned instruction definitions and key table directly. The classification and complete result equalities are proved here."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw6-ivh-txparamload.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean proof and verification."
+  },
+  "limitations": "Single instruction semantics, not full transaction execution. Stack underflow is excluded. The length result concerns the FRAMEPARAM selector, not a separate size opcode. No claim of secrecy for metadata or cryptographic security.",
+  "research_direction": "IV-H: EIP-8141 frame introspection and proof visibility",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly by examining the pinned gas, stack and frame lookup definitions and distinguishing the two proof-mode tests from the independent size selector."
+  }
+}
