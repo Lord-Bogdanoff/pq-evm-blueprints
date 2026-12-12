@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-H: Hegota APPROVE has a unique two-step authorization order and exact escrow effects",
+  "claim": "For arbitrary Hegota state, frame view, pool, approval context and natural scope, characterize non-refusal and every approved output of attemptApproval by equivalences. Every success establishes sender approval. A prior payer is preserved with all state and pool. Any non-refused follow-up on the resulting state, even under another view and pool, forces execution-only then payment-only with no original payer.",
+  "novelty": "Connects the exact single-step output relation to a cross-view restriction on all subsequent authorization attempts. The payment branch accounts for the nonce ceiling, state gas conservation, nonce consumption and escrow write, without assuming successful state operations or a reachable initial context.",
+  "prior_art": [
+    {
+      "reference": "EthLib 7e6e4b91, Execution/Evm/FrameApproval.lean and Instructions/FrameData.lean",
+      "relationship": "The pinned definitions specify APPROVE. The proof derives a relational specification and composes two calls rather than analyzing a particular wallet or settlement path."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hegota-approve-order-escrow.json",
+    "reproduce": "Replay Main.approvalLaw using the pinned Lean 4.36 formal verifier and EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean proof and verification against the pinned library.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Covers the authorization transition, not stack, memory or caller checks. Scope zero is refused; 1 pays, 2 executes and 3 combines both. Frame flags, not VERIFY mode alone, govern this transition. Non-refusal includes halts and state errors.",
+  "research_direction": "IV-H: Hegota EIP-8141 frame authorization and escrow",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the two-step order from the fresh sender and payer guards and the exact post-state of each accepted scope."
+  }
+}
