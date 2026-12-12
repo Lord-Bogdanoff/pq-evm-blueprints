@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-H: Hegota EIP-8141 effective gas refunds and exact payer and coinbase balances",
+  "claim": "For every successful Hegota processFrameTransaction with matching accepted fee escrow below 2^256 and billed gas within budget, recover the actual runFrames result. Let G be standard gas less unused receipt allowances and F the calldata floor plus receipt state gas. Block execution plus state gas is max(G,F); the payer saves exactly min(nonnegative journal refund, G/5, G-F) with natural subtraction. Execution and blob base charges, the escrow-capped priority fee and the payer remainder sum to escrow. Every final balance equals its post-loop value plus the remainder at the payer and the tip at coinbase, including both when they coincide.",
+  "novelty": "A supply equation cannot tell who received the credits. This result identifies every balance delta at the settlement boundary and the exact portion of the capped refund that survives the calldata floor, directly on the transaction processor.",
+  "prior_art": [
+    {
+      "reference": "EthLib 7e6e4b91, Execution.Proofs.Transactions.FrameFees and FrameSupply",
+      "relationship": "Reuses the burn bound. The upstream split sum and supply proofs give aggregate accounting rather than the address-by-address settlement law."
+    },
+    {
+      "reference": "EIP-8141, EIP-3529 and EIP-7778",
+      "relationship": "The fee rules and distinct payer and block gas readings are existing protocol semantics."
+    }
+  ],
+  "research_direction": "IV-H: Hegota frame transaction settlement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the floor headroom identity and sequential credit proof from the pinned EthLib implementation. Comparison was limited to relevant upstream proofs and local track digest entries, not a global priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hegota-frame-refund-ledger.json",
+    "reproduce": "Check Main.frameRefundLedger with the Policy v7 Lean 4.36 verifier and pinned EthLib."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Assumes processor success and the stated budget bounds. Balance deltas start after frame execution, not before approval or arbitrary calls."
+}
