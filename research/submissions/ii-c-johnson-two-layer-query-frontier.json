@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-C: Sharp two-layer Johnson query certificate and Merkle gas frontier at 128 bits",
+  "claim": "For agreement supports with (domain, minimum hits, maximum pair intersection) (65536,16384,2047) and (4096,512,31), the lists have at most 5 and 12 entries. For each layer, all-hit tuples from arbitrary per-entry bad sets of size at most the hit threshold have union size at most list cap times threshold to the query count. The resulting 5/4^a + 12/8^b <= 2^-128 certificate holds exactly above (66,45) or (67,44) coordinatewise. The first uniquely minimizes modeled gas at every fixed residual e: 51072 sibling bytes, 54624 bytes including leaves, 21000 + max(2184960,941016+e) gas. This is also the exact minimum feasible block budget for this certificate.",
+  "novelty": "Pairs a finite overlap proof with all-hit tuple counting and an unbounded integer schedule optimization. Two minimum-query schedules tie at 111 but differ in path cost.",
+  "prior_art": [
+    {
+      "reference": "whir-exact-query-frontiers and whir-union-bound-gate",
+      "relationship": "Related calculator frontiers and budget conversion; this instance starts from support intersections and also prices each schedule."
+    },
+    {
+      "reference": "EIP-7623",
+      "relationship": "Uses the nonzero calldata floor versus ordinary charge, not their sum."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ii-c-johnson-two-layer-query-frontier.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted design and Lean formalization of the finite bound and optimization."
+  },
+  "limitations": "WHIR/FRI query component only. Requires stated overlap and bad-set bounds. No protocol reduction, fold or transcript errors, hash binding or end-to-end security claim. Exact for this union certificate, not actual attack probability. Independent full paths, one word per leaf, nonzero pricing, 42 gas per internal hash and fixed other work; no bytecode proof.",
+  "research_direction": "II-C Johnson query and block gas optimization",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Applied pairwise inclusion-exclusion to fixed sublists, counted query tuples and compared both corners of the resulting integer gate."
+  }
+}
