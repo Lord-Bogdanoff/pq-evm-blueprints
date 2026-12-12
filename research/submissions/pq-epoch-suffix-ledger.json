@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-G: Exact suffix tests for PQ epoch balances after inactivity updates and rewards, through slashing debits",
+  "claim": "For any preset and config at Fork.pq, suppose inactivity updates and rewards succeed, and slashings succeed on an indexable registry carrying the rewarded balances. Each step preserves its entire validator registry, including count, XMSS keys and VRF roots. Score length survives inactivity processing and balance length survives the chain. At a registered position with old and rewarded balances, the rewarded amount is at most C iff every suffix of the flag and inactivity deltas has rewards at most C plus penalties, charging the opening balance only on the full list. Genesis uses an empty list. The theorem gives the exact natural-number replay at every position and subtracts the due slashing charge with floor zero.",
+  "novelty": "A net sum alone loses intermediate zero clamps. The suffix criterion removes the mutable balance from every cap check, including a zero-balance test. It composes with the actual slashing debit without assuming registry processing leaves effective balances unchanged.",
+  "prior_art": [
+    {
+      "reference": "EthLib@7e6e4b91, Consensus.Proofs.Transition.{EpochRewards,EpochUpdates,EpochParticipation}",
+      "relationship": "Uses the checked reward fold, natural slashing formula and score size theorem. Adds the suffix equivalence, full registry frames and composed ledger."
+    }
+  ],
+  "research_direction": "IV-G: PQ consensus epoch accounting and validator key invariants",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the suffix inequalities by splitting at each possible zero clamp and proved both directions by induction, then transported the result along successful EthLib transitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-epoch-suffix-ledger.json",
+    "reproduce": "Check Ledger.pqEpochLedger in the version-2 bundle under policy 7 with Lean 4.36 and the pinned EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean implementation and verification."
+  },
+  "limitations": "Conditional on successful calls and a balance-preserving bridge. Does not verify the intervening registry step, prove totality or establish signature security."
+}
