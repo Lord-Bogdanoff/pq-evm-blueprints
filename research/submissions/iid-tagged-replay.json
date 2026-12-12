@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-D: Tagged Keccak-256 replay extraction at a spent leaf and the single-withdrawal gas frontier",
+  "claim": "For B=1, compare the actual and extracted openings at the same index, with arbitrary siblings and depth. Use Keccak-256 on 00||note, 01||note and 02||left||right with 32-byte notes. If the actual serial is spent but the accepted serial fresh, then either extraction fails to recover the root and serial or distinct colliding inputs occur on the two traces. For uniform finite trials, two covering event budgets of 2^-129 imply replay at most 2^-128. Separately the modeled 600000 gas cap holds iff calldata tokens T <= 57900 and 4T+120d+V+O <= 556900. Sufficient: 14475 total bytes, depth 32, verification 281460 and other work 40000, all upper bounds.",
+  "novelty": "Locates a collision on the actual and supplied paths rather than invoking global hash injectivity. Separates spent-state freshness from opening extraction and gives simultaneous floor and execution constraints including 22100 for cold read and fresh storage.",
+  "prior_art": [
+    {
+      "reference": "pq-evm-blueprints #1087",
+      "relationship": "The root-width barrier motivates a conditional, trace-local reduction instead of unconditional binding."
+    },
+    {
+      "reference": "EIP-7623",
+      "relationship": "Uses the maximum of calldata floor and ordinary charges."
+    }
+  ],
+  "research_direction": "II-D single-withdrawal privacy pool soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from paired path induction and the two gas inequalities. Search limited to the supplied track digest and pinned library signatures."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/iid-tagged-replay.json",
+    "reproduce": "Replay Main.singleWithdrawal with the pinned Policy v7 Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted model design and Lean proof."
+  },
+  "limitations": "Conditional lemma, not a concrete hash-SNARK or milestone solution. Extraction and collision rates are hypotheses, not quantum security estimates. No privacy, completeness or bytecode proof. Gas is a separate cost model with 48 hash plus 72 assumed overhead per node; no verifier is shown to meet these budgets."
+}
