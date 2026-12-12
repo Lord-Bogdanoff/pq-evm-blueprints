@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EIP-7732: no fixed PTC verdict predicts epoch bid release across single-weight changes",
+  "claim": "For every EthLib fork from Glamsterdam, assume a known block, representable successor slot and both vote maps present. A full head passes shouldBuildOnFull outside the successor slot; at that slot it passes exactly with local verification and at most half negative votes on each axis. Positive payloadTimeliness instead requires verification and strictly more than half positive timing votes. Given a computed positive payment quorum q and any first-half payment, the epoch transition produces the exact queue with that occurrence inserted between the released prefix and suffix iff its weight is at least q. For any fixed proposition, changing just that weight can make the queue verdict disagree with it.",
+  "novelty": "The counterfactual runs processBuilderPendingPayments on a rebuilt rooted vector, preserving all other entries and the quorum. Ordered queue equality detects the marginal release even with duplicate withdrawals. Thus even a predictor using both PTC maps, slot and verification cannot replace attesting weight on unrestricted inputs.",
+  "prior_art": [
+    {
+      "reference": "EthLib Consensus.ForkChoice.PayloadVotes and Proofs.Transition.PaymentRelease",
+      "relationship": "Uses the native voting and epoch functions. The existing release invariant describes paid slots; this result separates fixed observations by varying one weight. Unlike PR #905 it does not replay parent settlement."
+    }
+  ],
+  "research_direction": "IV-G consensus layer ePBS",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared pinned EthLib definitions and release lemmas against the supplied PR and staging digest. No exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/epbs-ptc-weight-separation.json",
+    "reproduce": "Run the policy v7 full Lean verifier on BidCut.separation with the pinned EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted theorem design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Independent store and state inputs, not a reachable chain pair. Epoch queue insertion is not final transfer. No claim about wall-clock arrival, parent settlement or a consensus defect."
+}
