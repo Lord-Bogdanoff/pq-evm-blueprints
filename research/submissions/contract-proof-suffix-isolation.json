@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Hegota EIP-8141: exact purity gate and contract PROOF isolation through arbitrary runFrames suffixes",
+  "claim": "For every PROOF frame the message is static, has the resolved key, zero-word signature substitution and proof tail, and starts with private warmth. Purity holds iff the fork is at least Hegota and the indexed transaction view selects PROOF. For a funded access to a non-protocol, non-precompile target with nonempty code hash and loaded nondelegated code, given a returned verifier EVM, executeFrame retains only reads and charges the full execution limit without logs or refund. From any non-skipping loop using the cleared transient state, a verifier error invalidates at that index. Otherwise the entire result equals running any suffix from the explicit updated receipt, refund and checkpoint state with unchanged journal.",
+  "novelty": "The supplied frame mode alone cannot establish purity. The iff identifies the missing view test and the continuation equation handles both open and closing batches, pending refunds and payer checkpoints without restricting later VERIFY or SENDER behavior.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Execution.Proofs.Transactions.ProofFrame",
+      "relationship": "Uses the upstream proof outcome, write preservation and claim failure lemmas; derives the contract dispatch and successful continuation explicitly."
+    }
+  ],
+  "research_direction": "EIP-8141 contract verifier isolation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared the supplied isolation target with pinned FrameProcess and Environment definitions and the local track digest. No exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/contract-proof-suffix-isolation.json",
+    "reproduce": "Check Main.contractIsolation with the pinned Lean 4.36 formal bundle verifier and Policy v7 audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formulation, Lean proof and verification against the pinned library."
+  },
+  "limitations": "Assumes processMessage returns an EVM. The suffix sees the recorded reads and receipt; this does not erase the frame or prohibit later writes. No separate EIP-8151 opt-in theorem is claimed."
+}
