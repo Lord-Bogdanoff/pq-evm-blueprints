@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EIP-8141 mixed runFrames traces: gas conservation, receipt growth and proof journal isolation",
+  "claim": "For any successful non-atomic run of PROOF, VERIFY and SENDER frames, Main.mixedLedger constructs a contiguous trace indexed from the supplied offset. Execution gas and signed journal refunds add exactly. Final state gas plus actual receipt deductions equals initial state gas plus new charges. Status, execution gas and logs extend by one entry per frame. Every proof boundary preserves the full journal and charges the execution limit with zero state gas, logs or refund.",
+  "novelty": "The same witness relates executeFrame calls to ordered receipt growth and both gas ledgers across an arbitrary mixed list, including sender failure receipts. It separates mutable state gas from the immutable receipt projection.",
+  "prior_art": [
+    {
+      "reference": "EthLib 7e6e4b91, Execution/Transactions/FrameProcess.lean",
+      "relationship": "Defines runFrames, executeFrame and retrospective state-gas deductions via applyRefunds."
+    }
+  ],
+  "research_direction": "IV-H: Hegota mixed-frame accounting and isolation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by induction on the pinned frame loop and inspection of its refund pass. Comparison was limited to the supplied track digest and pinned implementation, not a global priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mixed-frame-ledger.json",
+    "reproduce": "Replay Main.mixedLedger with the Policy v7 Lean 4.36 checker and pinned EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Formulated the trace invariant and proved the accounting and isolation laws in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Requires no open batch or skipping at entry and no atomic flags. No assertion rollback, invalid transaction, or final payer settlement claim. Old receipts can change in their state-gas field, so literal full-list prefix equality is not asserted."
+}
