@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-A: A 32-byte stack-resident KoalaBear Horner fold with sharp Fusaka gas 70m + 24",
+  "claim": "For every running error-free Fusaka frame at PC zero with the stated literal code, scanned jump flags and at most 1021 words, take the stack top first as x, a, m canonical coefficients, p, tail where p = 2130706433. For any child runner and covering gas bound, EthLib runFrame halts without error iff gas covers 70m + 24. It leaves x, the left fold v := (x*v+c) mod p starting at a, p and the tail, advancing to PC 32 with the exact surplus. Otherwise it halts out of gas with empty output. Both branches preserve memory, transaction state, substate and all other fields outside the specified updates.",
+  "novelty": "The modulus serves as an unambiguous end marker for canonical coefficients. This removes a separate loop counter and memory cursor. The same proof covers empty input, arbitrary 256-bit initial accumulator and challenge, every gas shortfall and arbitrary stack suffixes within the bound.",
+  "prior_art": [
+    {
+      "reference": "pq-evm-blueprints: whir-seven-step-horner and whir-fold-coset4",
+      "relationship": "These motivate the WHIR arithmetic application. Here the target is a new variable-length scalar stack program and its exact interpreter result, not a packed evaluator or butterfly network."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-koalabear-stack-horner.json",
+    "reproduce": "Replay Stir.kernel in the bundled Lean source with the pinned full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, operational Lean proof and gas analysis."
+  },
+  "limitations": "A standalone scalar linear-combination kernel for prearranged inputs. Does not derive weights, implement extension-field folding, verify the surrounding LeanPcs8288Verifier, or price stack setup.",
+  "research_direction": "II-A: WHIR scalar fold bytecode refinement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed the sentinel loop and derived its gas recurrence directly from pinned EthLib instructions."
+  }
+}
