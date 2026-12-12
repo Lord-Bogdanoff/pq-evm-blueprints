@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Hegota EIP-8151: a recovery barrier after recursive message execution",
+  "claim": "For every returning Hegota processMessage with a lawful gas meter and CodeOrCreated at the execution target when running nonempty code, assume the signer initially has nonempty nondelegating code and the initial code writes and readable pending entries contain no delegation indicators. Every account nonce is nondecreasing, the signer retains a nonempty code hash, and neither a final transaction code write nor a successful signer code read can yield a delegation indicator. If final code reads respect Keccak keys, any subsequent runPrecompile at address 1 on this state whose raw recovery names the signer and which returns a frame has empty output.",
+  "novelty": "Unlike a single recovery check, this relates an arbitrary recursive message execution to a later precompile observation. The code hash may change: the proof separates old and new writes, unchanged hashes, pending sources and newly adopted code. It also covers exceptional gas halts.",
+  "prior_art": [
+    {
+      "reference": "pq-evm-blueprints #493, ECRECOVER v2",
+      "relationship": "The new claim concerns persistence across a preceding recursive call rather than the isolated precompile rule."
+    },
+    {
+      "reference": "EthLib 7e6e4b91, Execution.Proofs.Evm.Call",
+      "relationship": "Uses existing freshness, code origin and deployment rules to derive a joint nonce and EIP-8151 postcondition."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hegota-recursive-message-recovery-barrier.json",
+    "reproduce": "Check Main.nestedRecoveryBarrier with the pinned Lean 4.36 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem formulation, Lean proof and verification."
+  },
+  "limitations": "Migration means nonempty nondelegating code, not a proof of signature security. Applies at returned message boundaries, not all intermediate frames or transaction finalization. Does not exclude independent contract authorization paths. Code-store integrity is explicit for output suppression.",
+  "research_direction": "EIP-8151 recovery barriers across nested EVM messages",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the cited EIP-8151 rule and pinned EthLib call invariants. No broader priority search is documented."
+  }
+}
