@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Fusaka privacy-pool guard: oriented Keccak paths and nullifier reads at an exact gas threshold",
+  "claim": "For every oriented depth-d path fitting the specified stack, non-pure Fusaka frame and arbitrary 64-byte scratch, runFrame on (90525220)^d 149054151600 always yields a frame. It halts without error iff gas reaches 51d+112 warm or 51d+2112 cold. On normal halt its sole stack word is one exactly for the ordered Keccak-256 fold matching the supplied root and a zero nullifier slot. The theorem gives residual gas, empty output, unchanged return data and whole state/substate equalities modulo read tracking and warming. Any successful prior setStorage of one producing the input state forces rejection regardless of path.",
+  "novelty": "The same four bytes handle either orientation through complementary offsets. A two-store overwrite lemma removes arbitrary prior scratch contents before each hash. The proof composes this fold with persistent slot access and derives necessity as well as sufficiency of the gas bound.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Execution.Proofs.Evm.Logic and State.Tracker",
+      "relationship": "Uses upstream opcode triples, low-gas simulation and read-after-write laws, not a replacement EVM semantics."
+    }
+  ],
+  "research_direction": "II-D Post-BN254 privacy-pool withdrawal verification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the stack layout and inductive bytecode proof against the pinned EthLib modules. Search was limited to the supplied track digest and hosted library; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fusaka-pool-keccak-nullifier.json",
+    "reproduce": "Run the pinned Policy v7 full Lean verifier on the bundle with entry Pool.withdrawal and its declared EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, formal statement, Lean proof and verification."
+  },
+  "limitations": "Read-only internal guard, not a payout contract. The caller prepares the stack, authenticates root and nullifier binding, and must atomically mark the slot before reuse. No ZK proof, hash security assumption, calldata decoder or low-gas frame field characterization."
+}
