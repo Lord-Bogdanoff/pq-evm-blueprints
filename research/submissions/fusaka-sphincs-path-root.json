@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 26-byte Fusaka leanSPHINCS authentication-path fold and root test at exactly 107h + 21 gas",
+  "claim": "For any clean running Fusaka Nat frame at PC 0 with the literal program, scanned jump destinations, 96 bytes of memory and the specified stack encoding of a 128-bit leaf, h <= 255 path entries and a 128-bit public root, runFrame stops without error iff gas >= 107h + 21. Each entry supplies orientation, a 128-bit sibling and an address word. The fold stores the ordered pair at byte 48 and address at byte 16, hashes the first 80 bytes and keeps the high 128 bits. Success gives the exact frame with a singleton equality bit, final scratch memory and residual gas. Short gas gives outOfGas, zero gas and empty output. Both preserve transaction state and substate.",
+  "novelty": "Combines ordered packing, two unaligned writes, addressed Keccak truncation, a sentinel loop and root EQ in one operational refinement. The short-gas direction covers every partial iteration, including the final comparison.",
+  "prior_art": [
+    {
+      "reference": "Statement.LeanSphincs; wallet-merkle-witness-refinement",
+      "relationship": "The former specifies the hash layout and the latter concerns wallet witness order. Here the object is a literal stack-fed Fusaka frame with an exact gas boundary."
+    }
+  ],
+  "research_direction": "IV-I: Operational leanSPHINCS hypertree verification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared the supplied track digest, including recent word loops and wallet refinements, with the pinned hash layout and EthLib step semantics. The bytecode and proof were developed for this interface; the digest is not an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fusaka-sphincs-path-root.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/fusaka-sphincs-path-root.json --lean for Main.hypertree."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, Lean proof and kernel checks."
+  },
+  "limitations": "Caller supplies the seed prefix, directions, addresses and prepared stack. No decoding, address derivation, WOTS, cross-layer signing, setup gas or end-to-end signature equivalence is claimed."
+}
