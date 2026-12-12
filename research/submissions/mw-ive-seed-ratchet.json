@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "IV-E: A 39-gas Fusaka hash-onion check and first-fork extraction for rollup seeds",
+  "claim": "For every ambient Fusaka frame, 32-byte seed and commitment, preload memory with the seed and the stack with offset zero, size 32 and the big-endian commitment. Three EthLib steps on 0x201400 from 39 gas halt at PC 3 with zero gas, preserving memory, state and substate. The unique output word is one exactly when Keccak-256 of the seed equals the commitment, and zero otherwise. For any two accepted length-n histories with a common root that differ by n, the first differing reveals are distinct preimages of their common preceding seed.",
+  "novelty": "The same literal step relation specifies the comparison result and defines accepted histories. The proof extracts a second preimage at the first divergence rather than assuming injectivity of Keccak or reasoning about an abstract hash oracle.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Execution.Evm.Interpreter and EthLib.Base.Proofs.U256",
+      "relationship": "Uses the pinned instruction dispatch and injective big-endian word decoding to connect a standard reverse hash chain to concrete execution."
+    }
+  ],
+  "research_direction": "IV-E: Post-quantum rollup seed ratchets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formal mathematical derivation and machine-checked Lean 4.36 verification."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw-ive-seed-ratchet.json",
+    "reproduce": "Check Onion.ratchet with the pinned Lean 4.36 policy 7 verifier and six serialized proof kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted design and Lean proof of the bytecode trace and arbitrary-length first-divergence reduction.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The gas figure excludes input preparation, persistence and transaction costs. This is fixed-root binding, not a proof of Keccak hardness, uniformity, secrecy from the chain creator, or VRF security. Root grinding before commitment and selective withholding remain possible."
+}
