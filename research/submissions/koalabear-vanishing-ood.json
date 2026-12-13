@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "construction",
+  "title": "KoalaBear subgroup vanishing and OOD exclusion in 37 Fusaka bytes at 62k + 43 gas",
+  "claim": "For any word z and word-sized natural k on the stack, EthLib runFrame on the literal loop succeeds iff g >= 62k + 43. It leaves the single canonical residue (z^(2^k) + 2130706432) mod 2130706433 and exact surplus gas. Zero characterizes the 2^k-th roots of unity; nonzero excludes that domain. The frame equations preserve memory, transaction state and substate even on out-of-gas.",
+  "novelty": "The loop counter is the logarithmic domain parameter, not an exponent bit string. Each iteration executes one MULMOD square, then a single ADDMOD epilogue handles subtraction without underflow, including k=0 and z=0. The proof connects those bytes directly to the domain test.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Execution.Proofs.Evm.Interpreter",
+      "relationship": "Provides operational stepping and exceptional termination laws, not this byte sequence or polynomial invariant."
+    }
+  ],
+  "research_direction": "II-A LeanPcs8288Verifier KoalaBear vanishing kernel",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed from the given subgroup formula and pinned interpreter. Checked the supplied local digest and opcode definitions only; no global priority claim for repeated squaring."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/koalabear-vanishing-ood.json",
+    "reproduce": "Replay Main.vanishing with the pinned Policy v7 Lean 4.36 verifier and statement audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Constructed the bytecode, gas induction and modular refinement proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Stack kernel, not the whole verifier. The caller must test the returned residue. No coset shift, extension-field arithmetic or claim of 2^k distinct roots beyond the field two-adicity. Gas excludes setup and transactions."
+}
