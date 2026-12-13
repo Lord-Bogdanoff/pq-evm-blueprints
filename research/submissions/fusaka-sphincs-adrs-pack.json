@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 21-byte Fusaka packer for the exact leanSPHINCS ADRS at 45 gas",
+  "claim": "For every Sphincs.Address, six zero-extended stack fields feed a literal PUSH1/SHL/ADD sequence and STOP in EthLib's Fusaka runFrame. The frame succeeds iff gas is at least 45. It stops at PC 21 with exactly one word, gas minus 45, and all other data preserved. The word is injective in the address and its 32 big-endian bytes equal Address.toBytes. Below threshold the result is an out-of-gas halt preserving memory, transaction state and substate.",
+  "novelty": "A 96-bit first shift leaves the mandated zero word above the 64-bit tree without pushing padding. Four more shifts append the type and three domain-specific words. The proof connects actual execution to the shared signature library's serializer rather than assuming an abstract layout or testing vectors.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Cryptography.Proofs.HashSignatures and Statement.LeanSphincs",
+      "relationship": "Supply the pinned typed address and serialization specification; the result implements that specification in EVM bytecode."
+    },
+    {
+      "reference": "pq-evm-blueprints #878",
+      "relationship": "Packs pairs of equal-width limbs in a loop rather than a typed hash address with an internal zero word."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fusaka-sphincs-adrs-pack.json",
+    "reproduce": "Replay Main.adrs from the Lean artifact with the pinned Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the bytecode and proved gas, frame, injectivity and byte serialization properties."
+  },
+  "limitations": "Starts with six fields in a non-pure frame. Excludes loading, hashing and signature verification. The pinned leanXMSS uses a distinct 16-byte little-endian tweak, not this 32-byte ADRS.",
+  "research_direction": "IV-I: Fusaka refinement of hash signature address packing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the shift schedule from typed field widths and proved it against the interpreter and serializer."
+  }
+}
