@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "An 81-byte Fusaka KoalaBear quartic linear combination at exactly 203n + 21 gas",
+  "claim": "For every n with 160n < 2^256 and at least 160n bytes of memory containing n canonical five-word records (scalar, four coefficients) modulo 2130706433, Main.quartic proves the literal Fusaka runFrame succeeds iff gas g >= 203n+21. It starts with the end cursor and four zeros, returns a zero cursor and the four reduced sums of scalar times coefficient, and stops at pc 81 with gas g-(203n+21). Below threshold it halts exceptionally out of gas. Both outcomes preserve memory, transaction state and substate.",
+  "novelty": "A single reverse scan shares each scalar load across four live accumulators. The induction links a complete interpreter run to four independent natural sums, including the empty scan and failure at any instruction. This is neither a single inner product nor a quartic multiplication or add/subtract kernel.",
+  "prior_art": [
+    {
+      "reference": "LeanPcs8288Verifier and EthLib.Execution.Proofs.Evm.Interpreter",
+      "relationship": "Uses the verifier's KoalaBear coefficient representation and EthLib's frame semantics. The bytecode and its gas and arithmetic refinement are new here."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fusaka-koalabear-quartic-linear-combination.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted design of the stack schedule, Lean proof and verification."
+  },
+  "limitations": "A standalone kernel for the coefficient basis 1,X,X^2,X^3 modulo X^4-3. Base scalars do not increase polynomial degree. Assumes canonical words and allocated memory; excludes setup, decoding and whole-verifier correctness.",
+  "research_direction": "II-A: Fusaka quartic scalar-vector accumulation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed a descending end pointer and four stack-resident multiply-accumulators, then composed exact-cost opcode segments."
+  }
+}
