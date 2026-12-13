@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 35-byte Fusaka KoalaBear batch inverse witness check at exactly 86n + 23 gas",
+  "claim": "For any Fusaka frame with a Nat meter and 64n < 2^256, install the literal code and its scanned jumps, start at pc 0 with stack [64n,1], and iterate EthLib step for 24n+8 ticks with errors absorbing. Below 86n+23 gas the result is outOfGas. Otherwise STOP leaves pc 35, exactly the surplus gas, and a singleton stack: 1 iff each pair of calldata words at 64i and 64i+32 for i<n multiplies to 1 modulo 2130706433, else 0. All other installed frame fields, including memory, state and substate, are unchanged.",
+  "novelty": "The reverse loop checks every claimed inverse using MULMOD and folds equality bits with AND. Two wrong products cannot cancel, zero factors fail, and bad batches cost exactly as much as good ones. The proof relates the accumulator to all pairs already consumed and composes exact gas outcomes across the back edge.",
+  "prior_art": [
+    {
+      "reference": "Montgomery batch inversion; pq-evm-blueprints #863 and #866",
+      "relationship": "Prefix construction and backward unwinding generate witnesses. This separate read-only loop checks supplied outputs without trusting their generation."
+    },
+    {
+      "reference": "LeanPcs8288Verifier KoalaBear Inverse.kernel",
+      "relationship": "The same scalar congruence is checked over a variable-size interleaved batch with a single final flag."
+    }
+  ],
+  "research_direction": "II-A: KoalaBear batch inverse verification on Fusaka",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed the reverse calldata scan and its proof from the scalar check and pinned EthLib semantics. Comparison was limited to the supplied track digest and kernel descriptions, not an exhaustive prior-art search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/koalabear-batch-inverse-loop.json",
+    "reproduce": "Check Batch.verify in the full Lean bundle under the pinned policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, Lean proof and verification."
+  },
+  "limitations": "Stack-entry kernel, not the whole PCS verifier. Uses zero-padded calldata reads and checks residues, not canonical input encodings. Does not generate inverses or include caller setup gas. Exceptional steps return an error rather than a frame."
+}
