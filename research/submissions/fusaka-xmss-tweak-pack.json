@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 13-byte Fusaka packer for the leanXMSS little-endian tweak at exactly 27 gas",
+  "claim": "For every LeanXmss.TweakFields, a literal Fusaka program on four zero-extended stack inputs reaches the exact successful runFrame result iff initial gas is at least 27. It stops at PC 13 with gas minus 27 and one injective word below 2^64. Its 16 little-endian bytes equal LeanXmss.addressBytes. Below threshold the frame halts out of gas. Both outcomes preserve memory, transaction state, substate and return data.",
+  "novelty": "The first shift combines a three-bit step with a five-bit tag. Two more shifts append 24 and 32 bits. The proof checks the interpreter and the pinned serializer together, including all eight zero padding bytes, without taking a prepacked type byte as input.",
+  "prior_art": [
+    {
+      "reference": "Statement.LeanXmss, TweakFields and addressBytes",
+      "relationship": "Defines the typed input and byte layout but not a Fusaka implementation or its gas threshold."
+    },
+    {
+      "reference": "Fusaka leanSPHINCS ADRS packer",
+      "relationship": "That packer handles a 32-byte big-endian address with an internal gap. This result handles the distinct 16-byte little-endian leanXMSS tweak and a shared sub-byte field."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fusaka-xmss-tweak-pack.json",
+    "reproduce": "Replay Main.tweak from the Lean artifact under the pinned Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the stack program and proved frame execution, serialization, injectivity and sharp gas cost."
+  },
+  "limitations": "Assumes a non-pure frame and typed stack inputs. The output is a numeric word interpreted little-endian, not an MSTORE byte sequence. Excludes loading, hashing and signature verification.",
+  "research_direction": "IV-I: leanXMSS tweak packing in the Fusaka interpreter",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived a shift-add schedule from the four field widths and verified each paid instruction and STOP."
+  }
+}
