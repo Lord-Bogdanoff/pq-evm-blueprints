@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "construction",
+  "title": "A 39-byte Fusaka Frobenius for the KoalaBear quartic at exactly 60 gas",
+  "claim": "For every Fusaka frame and a,b,c,d in ZMod 2130706433, a literal 16-instruction program on canonical stack [b,c,d,a] halts at PC 39 with [a,wb,w^2c,w^3d] and gas g-60 iff g >= 60, and faults out of gas iff g < 60. All other frame fields agree with the start. With w=3^532676608, w^2=-1 and w^4=1. In AdjoinRoot(X^4-C 3) this output represents the p-th power of the input. The map preserves sums and products, its fourth iterate is identity, its square moves the generator, and it fixes the four-conjugate norm product.",
+  "novelty": "Three MULMOD operations and a stack permutation implement the diagonal action without computing a general extension product. The same theorem links the exact EthLib frame result to exponentiation in the polynomial quotient, not merely four modular equations.",
+  "prior_art": [
+    {
+      "reference": "Mathlib AdjoinRoot and frobenius; EthLib.Execution.Evm.Interpreter",
+      "relationship": "These supply the quotient, standard characteristic-p map and operational steps. The constants, stack schedule, quotient calculation and sharp threshold are proved here."
+    }
+  ],
+  "research_direction": "II-A LeanPcs8288Verifier: KoalaBear quartic Frobenius",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from X^4=3 and p=4*532676608+1 and designed the three stack blocks directly. Comparison limited to the supplied track digest and pinned library interfaces; no priority claim for the field identities."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw14-iia-ext4-frob.json",
+    "reproduce": "Check Quartic.refine with the pinned Lean 4.36 Policy v7 full Lean verifier and audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted design, Lean proofs and verification of the operational and algebraic refinement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Canonical stack ABI only. The norm product is proved invariant, not computed by this bytecode. No irreducibility, inversion, complete PCS verification or gas optimality claim."
+}
