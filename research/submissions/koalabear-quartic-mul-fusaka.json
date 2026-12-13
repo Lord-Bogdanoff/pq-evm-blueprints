@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-A: A 74-byte Fusaka KoalaBear quartic field multiplier at exactly 268 gas",
+  "claim": "Quartic.refineMul proves p = 2130706433 prime, X^4 - 3 irreducible over ZMod p and the quotient cardinality p^4. For any two canonical coefficient tuples and any ambient frame and child runner, EthLib runFrame on the literal code with stack [a0..a3,b0..b3,3,p] succeeds iff gas is at least 268. Success leaves four canonical coefficients above the unchanged inputs, PC 75 after implicit STOP and gas minus 268. Their evaluation equals the product in every commutative ring under any base ring map and root of T^4 = 3. Below threshold it halts out of gas. Both outcomes preserve memory, transaction state and substate.",
+  "novelty": "Pairs a field certificate with a complete stack program rather than assuming the quotient is a field. A quadratic tower and the norm of the first root reduce irreducibility to two nonsquare tests. Each diagonal uses one final MOD, with explicit natural bounds for the 256-bit evaluation.",
+  "prior_art": [
+    {
+      "reference": "pq-evm-blueprints #1167, quintic multiplication modulo X^5 - 3",
+      "relationship": "Different algebra and stack schedule. This kernel multiplies in a certified degree-four field and does not reuse the quintic proof."
+    }
+  ],
+  "research_direction": "II-A: LeanPcs8288Verifier extension-field arithmetic",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the descending diagonal stack schedule from X^4 = 3 and proved it with EthLib and Mathlib. Comparison limited to the supplied track digest and pinned libraries; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/koalabear-quartic-mul-fusaka.json",
+    "reproduce": "Check Quartic.refineMul with the policy v7 full Lean 4.36 verifier and its six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, algebraic proof, operational refinement and verification."
+  },
+  "limitations": "Stack-entry kernel only. Constants and inputs are preloaded. No claim of gas optimality, deployed verifier equivalence or a drop-in change to a quintic protocol. Failure PC and stack are unspecified."
+}
