@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-A: A 19-byte Fusaka KoalaBear^5 scalar affine combine at exactly 89 gas",
+  "claim": "For every canonical KoalaBear scalar c, two canonical five-coordinate vectors a and b, gas g, ambient frame and child runner, EthLib runFrame on 8f0208998d0208988b02089789020896020800 with the specified 16-word stack succeeds iff g >= 89. It stops at PC 19 with g-89 gas and exactly five canonical words (c*a_i+b_i) mod 2130706433 in index order. Below threshold it halts out of gas. Both branches preserve memory, transaction state, substate and return data.",
+  "novelty": "The stack layout processes lanes 1 through 4 before lane 0. Each SWAP parks a result in its final relative position and exposes the next multiplicand. The last lane consumes the original scalar. A no-wrap bound justifies MUL followed by ADDMOD without extension multiplication or intermediate memory.",
+  "prior_art": [
+    {
+      "reference": "LeanPcs8288Verifier KoalaBear quintic product reduction, PR #1099",
+      "relationship": "That kernel reduces a polynomial product. This one combines two independent vectors with a shared base-field scalar and needs no quintic reduction."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw8-iia-ext5-affine.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the stack schedule and developed the Lean proof with AI assistance."
+  },
+  "limitations": "This is a standalone arithmetic kernel for LeanPcs8288Verifier, not a proof of a deployed verifier. Gas excludes preparing the input layout, including five modulus words, and consuming the output.",
+  "research_direction": "II-A: LeanPcs8288Verifier arithmetic kernels",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the lane permutation from the decreasing DUP and SWAP depths, then composed individual paid steps using EthLib reachability."
+  }
+}
