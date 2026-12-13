@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "KoalaBear barycentric contraction: a 26-byte Fusaka loop with exact gas 86n + 17",
+  "claim": "For every n with 64n < 2^256 and at least 64n bytes already allocated, the literal loop on initial stack [32n,0,2130706433,32n] succeeds iff g >= 86n+17. The second stack item then equals the canonical residue of the sum of w[i]*y[i] for adjacent n-word vectors at offsets 0 and 32n. The theorem fixes the complete success frame including residual gas and characterizes underfunded runs as exhausted out-of-gas frames, leaving only fault PC and stack unspecified. Neither branch changes memory, transaction state or substate.",
+  "novelty": "A descending byte counter addresses both vectors while MULMOD and ADDMOD reduce arbitrary 256-bit inputs without prior truncation. The output is a scalar contraction, not a pointwise array, a Horner recurrence or an equality polynomial.",
+  "prior_art": [
+    {
+      "reference": "LeanPcs8288Verifier WHIR folding and OOD evaluation",
+      "relationship": "The kernel consumes precomputed weights and values; it does not derive interpolation weights or verify the surrounding protocol."
+    },
+    {
+      "reference": "pq-evm-blueprints #876, pointwise polynomial multiply-accumulate",
+      "relationship": "Instead of updating coefficients, this program keeps one running residue and performs no writes."
+    }
+  ],
+  "research_direction": "II-A: KoalaBear weighted evaluation for WHIR",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed a stack loop and proved its cost from the pinned EthLib instruction semantics. Comparison was limited to the supplied track digest, not a global priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/koalabear-barycentric-contraction.json",
+    "reproduce": "Run the policy v7 full Lean checker on WeightedKB.barycentric with the pinned EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, Lean proof and verification."
+  },
+  "limitations": "Standalone frame kernel for supplied weights. Excludes memory setup, stack initialization and caller costs. No claim of deployed bytecode identity or full verifier correctness."
+}
