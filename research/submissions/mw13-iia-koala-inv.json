@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Witness-free KoalaBear Fermat inversion in exactly 623 Fusaka gas",
+  "claim": "For every U256 a and running error-free Fusaka frame at PC zero with the specified straight-line code and stack [a,2130706433], runFrame succeeds iff gas is at least 623. It then returns the singleton stack [a^2130706431 mod p] with exactly 623 gas spent. The result multiplies a to one modulo p for nonzero residues and is zero otherwise. Below threshold the frame halts out of gas. Both cases preserve memory, transaction state and substate.",
+  "novelty": "A fixed-exponent arithmetic trace connects 30 squarings and seven other MULMODs to a complete frame theorem. It constructs the inverse rather than checking a supplied witness or processing a batch. The repeated six-bit blocks reuse a^63 across the unique zero bit.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Execution.Proofs.Evm.Interpreter and Mathlib finite field arithmetic",
+      "relationship": "Uses the existing runFrame rules and Euler theorem. The bytecode, symbolic exponent trace and gas proof specialize them to direct inversion."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "reproduce": "Check Main.inverse in artifact.json with the pinned Lean 4.36 full Lean verifier.",
+    "artifact_path": "research/artifacts/mw13-iia-koala-inv.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted construction of bytecode, exponent certificate, frame induction and field proof."
+  },
+  "limitations": "The constant modulus is on the entry stack. Gas excludes frame setup. No global addition-chain minimality or full verifier integration is claimed.",
+  "research_direction": "II-A LeanPcs8288Verifier field arithmetic",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Factor the exponent into a six-one prefix, one shift and four six-one suffix blocks; certify each byte against the Fusaka interpreter."
+  }
+}
