@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "A 51-byte Fusaka Poseidon2 internal layer over KoalaBear at exactly 153n + 50 gas",
+  "claim": "For every n with 64n < 2^256 and at least 64n bytes of memory, Main.internalLayer proves that EthLib runFrame on the literal program succeeds iff gas is at least 153n+50. The first n words are x and the next n are d. Successful execution stores canonical (d_i*x_i + sum_j x_j) mod 2130706433 in place, leaves the reduced sum on stack, and determines the whole final frame including remaining gas. Below threshold it stops out of gas with zero gas. Transaction state and substate are preserved in either case.",
+  "novelty": "The reduction and destructive sweep share a single concrete frame. A descending cursor first collects every original lane, then reads a separate diagonal at a fixed displacement while preserving all pending inputs. The proof covers arbitrary full-width words, including the empty state, and checks the exact charge through the pass boundary.",
+  "prior_art": [
+    {
+      "reference": "Poseidon2: A Faster Version of the Poseidon Hash Function, IACR ePrint 2023/323",
+      "relationship": "Supplies the diagonal-plus-ones structure; the result here is an operational Fusaka implementation, not a new matrix."
+    },
+    {
+      "reference": "pq-evm-blueprints #875, modular affine sweep",
+      "relationship": "A pointwise sweep does not by itself compute the shared sum from the original state or index a lane-dependent diagonal."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanstark-poseidon2-internal-diag.json",
+    "reproduce": "Replay Main.internalLayer with the pinned Lean 4.36 formal verifier and EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted bytecode design, invariants, gas analysis and Lean proof."
+  },
+  "limitations": "Ordinary non-pure frame with prepared stack [32n,0,32n,p] and preallocated memory. Excludes setup, a fixed diagonal choice, S-boxes and the rest of the permutation.",
+  "research_direction": "II-A LEANSTARK (0x11) Poseidon2 internal matrix refinement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct composition of EthLib opcode transitions with two descending inductions."
+  }
+}
