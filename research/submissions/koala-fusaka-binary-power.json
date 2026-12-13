@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "KoalaBear powering in 49 Fusaka bytes: exactly 34 + 86 bitlength(e) + 23 popcount(e) gas",
+  "claim": "For any 256-bit exponent e and base a on the stack, any ambient frame, child runner and gas g within the runner bound, EthLib runFrame on the literal code stops error-free iff g reaches the stated cost. Success leaves exactly a^e mod 2130706433 in canonical range on the singleton stack at PC 49 with exact residual gas. Below threshold the result is an out-of-gas exceptional halt. Both preserve memory, transaction state and substate.",
+  "novelty": "Unlike a consecutive-power table, this stack-only routine consumes a runtime exponent by shifting and conditionally multiplying. The proof charges every jump, tests both parity paths and handles gas exhaustion inside each instruction block.",
+  "prior_art": [
+    {
+      "reference": "Classical right-to-left binary exponentiation",
+      "relationship": "The arithmetic method is standard. The result here concerns a concrete Fusaka implementation, not a new powering algorithm."
+    },
+    {
+      "reference": "pq-evm-blueprints #874",
+      "relationship": "That loop generates a power table; this one evaluates a single arbitrary exponent without memory writes."
+    }
+  ],
+  "research_direction": "II-A: LeanPcs8288Verifier KoalaBear field kernels",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Designed the stack layout and byte offsets, then derived the per-bit tariff and proved a compositional frame invariant for this program."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/koala-fusaka-binary-power.json",
+    "reproduce": "Check Main.koalaPow in the attached Lean 4.36 bundle with the pinned Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted bytecode design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "A stack-entry kernel for coset powers and the p-2 exponent, not a proof of a verifier call site, the inverse law, ABI setup or whole-transaction costs. Gas depends on exponent bits."
+}
