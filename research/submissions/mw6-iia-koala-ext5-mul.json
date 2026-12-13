@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "II-A: Full quintic multiplication modulo X^5 - 3 over KoalaBear in 423 Fusaka gas",
+  "claim": "For any two five-limb inputs in [0,2130706433), any gas g, arbitrary child runner and frame with the pure flag off, EthLib runFrame on the specified 121 bytes and stack [a0..a4,b0..b4,p] halts without error iff g >= 423. Success prepends the five canonical coefficients of ab modulo p and X^5 - 3, keeps the inputs and leaves g-423 gas. Otherwise it halts out of gas inside the code with zero gas and empty output. Both outcomes preserve memory, transaction state, substate and all other untouched frame fields. The theorem also checks a root of X^5 - 3 modulo p.",
+  "novelty": "The stack schedule computes all 25 products rather than assuming a precomputed convolution. Each row triples its wrapped partial sum with two duplications and two additions, then adds the unwrapped terms and reduces once. A proof for each instruction covers every insufficient gas amount as well as successful execution.",
+  "prior_art": [
+    {
+      "reference": "Quintic.reduce (133-gas reduction kernel)",
+      "relationship": "That kernel addresses reduction. This independent bytecode starts with both operands and fuses convolution and reduction."
+    }
+  ],
+  "research_direction": "II-A: LeanPcs8288Verifier quintic arithmetic",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Constructed a descending coefficient schedule to keep all input reads within DUP16 and proved each row against the pinned interpreter."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw6-iia-koala-ext5-mul.json",
+    "reproduce": "Check Quintic.product in the supplied Lean 4.36 bundle using the policy v7 six-kernel verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted bytecode design, arithmetic bounds and Lean operational proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This quotient is not a field: 1020606446^5 equals 3 modulo 2130706433. The result is for the specified quotient algebra, not an irreducible extension or an identification with a deployed verifier. Gas excludes stack setup and transaction overhead."
+}
